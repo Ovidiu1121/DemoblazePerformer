@@ -1,0 +1,19 @@
+# UiPath local generated files
+.local/
+.screenshots/
+
+# Runtime files
+Data/Temp/
+Data/Output/
+Output/
+Exceptions_Screenshots/*.png
+
+# Local checkout details
+Data/Input/CheckoutDetails.json
+
+# Temporary Excel files
+~$*.xlsx
+
+# Windows files
+Thumbs.db
+Desktop.ini
