@@ -6,11 +6,12 @@
     <x:Property Name="in_senderEmail" Type="InArgument(x:String)" />
     <x:Property Name="in_recipientEmail" Type="InArgument(x:String)" />
     <x:Property Name="in_reportPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,1741.6</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,1743.2</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>SendOrderConfirmation_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -110,7 +111,7 @@
       <AssemblyReference>Microsoft.Exchange.WebServices</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Sequence – Send order confirmation" sap:VirtualizedContainerService.HintSize="496,1676.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Sequence – Send order confirmation" sap:VirtualizedContainerService.HintSize="496,1678.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="emailSubject" />
       <Variable x:TypeArguments="x:String" Name="emailBody" />
@@ -129,14 +130,14 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Throw – Report missing confirmation screenshot" Exception="[New System.IO.FileNotFoundException(&#xA;    &quot;The order confirmation screenshot was not found.&quot;,&#xA;    in_confirmationScreenshotPath)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
+          <Throw DisplayName="Throw – Report missing confirmation screenshot" Exception="[New System.IO.FileNotFoundException(&#xD;&#xA;    in_Config(&quot;MissingConfirmationScreenshotMessage&quot;).ToString(),&#xD;&#xA;    in_confirmationScreenshotPath&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
         </Sequence>
       </If.Then>
       <If.Else>
         <Sequence sap2010:WorkflowViewState.IdRef="Sequence_7" />
       </If.Else>
     </If>
-    <If Condition="[String.IsNullOrWhiteSpace(in_reportPath) OrElse&#xD;&#xA;Not System.IO.File.Exists(in_reportPath)]" DisplayName="If - Check purchase order report existence" sap:VirtualizedContainerService.HintSize="433.6,363.2" sap2010:WorkflowViewState.IdRef="If_4">
+    <If Condition="[String.IsNullOrWhiteSpace(in_reportPath) OrElse&#xA;Not System.IO.File.Exists(in_reportPath)]" DisplayName="If - Check purchase order report existence" sap:VirtualizedContainerService.HintSize="433.6,363.2" sap2010:WorkflowViewState.IdRef="If_4">
       <If.Then>
         <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <sap:WorkflowViewStateService.ViewState>
@@ -144,19 +145,22 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Throw - Purchase order report not found" Exception="[New System.IO.FileNotFoundException(&#xD;&#xA;&quot;The purchase order report was not found.&quot;, in_reportPath)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
+          <Throw DisplayName="Throw - Purchase order report not found" Exception="[New System.IO.FileNotFoundException(&#xD;&#xA;    in_Config(&quot;MissingPurchaseOrderReportMessage&quot;).ToString(),&#xD;&#xA;    in_reportPath&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
         </Sequence>
       </If.Then>
       <If.Else>
         <Sequence sap2010:WorkflowViewState.IdRef="Sequence_9" />
       </If.Else>
     </If>
-    <Assign DisplayName="Assign – Build confirmation email subject" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+    <Assign DisplayName="Assign – Build confirmation email subject" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[emailSubject]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["Demoblaze - Order confirmation and status report #" &amp; in_orderId]</InArgument>
+        <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Format(
+    in_Config("OrderConfirmationEmailSubject").ToString(),
+    in_orderId
+)]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign DisplayName="Assign – Build confirmation email body" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_4">
@@ -164,26 +168,19 @@
         <OutArgument x:TypeArguments="x:String">[emailBody]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String" xml:space="preserve">["Hello," &amp; Environment.NewLine &amp;
-Environment.NewLine &amp;
-"The purchase was completed successfully." &amp;
-Environment.NewLine &amp;
-Environment.NewLine &amp;
-"Order ID: " &amp; in_orderId &amp; Environment.NewLine &amp;
-"Order total: " &amp;
-in_orderTotal.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) &amp;
-" USD"]</InArgument>
+        <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Format(
+    in_Config("OrderConfirmationEmailBody").ToString(),
+    in_orderId,
+    in_orderTotal.ToString("F2", System.Globalization.CultureInfo.InvariantCulture),
+    Environment.NewLine
+)]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:SendOutlookMail Bcc="{x:Null}" Cc="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" Account="[in_senderEmail]" Body="[emailBody]" ContinueOnError="False" DisplayName="Send Outlook Mail Message – Send order confirmation" sap:VirtualizedContainerService.HintSize="433.6,148.8" sap2010:WorkflowViewState.IdRef="SendOutlookMail_2" Importance="Normal" IsBodyHtml="False" IsDraft="False" Sensitivity="Normal" Subject="[emailSubject]" To="[in_recipientEmail]">
       <ui:SendOutlookMail.Files>
         <scg:List x:TypeArguments="InArgument(x:String)" Capacity="4">
-          <InArgument x:TypeArguments="x:String">
-            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Path.GetFullPath(in_confirmationScreenshotPath)" />
-          </InArgument>
-          <InArgument x:TypeArguments="x:String">
-            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Path.GetFullPath(in_reportPath)" />
-          </InArgument>
+          <InArgument x:TypeArguments="x:String">[Path.GetFullPath(in_confirmationScreenshotPath)]</InArgument>
+          <InArgument x:TypeArguments="x:String">[Path.GetFullPath(in_reportPath)]</InArgument>
         </scg:List>
       </ui:SendOutlookMail.Files>
     </ui:SendOutlookMail>

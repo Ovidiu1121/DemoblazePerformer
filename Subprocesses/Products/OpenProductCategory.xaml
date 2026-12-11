@@ -2,11 +2,12 @@
   <x:Members>
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
     <x:Property Name="in_category" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1040,2826.4</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,3208.8</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>OpenProductCategory_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -37,6 +38,7 @@
       <x:String>System.Reflection</x:String>
       <x:String>UiPath.UIAutomationCore.Contracts</x:String>
       <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -84,13 +86,19 @@
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Collections.Immutable</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Sequence – Open product category" sap:VirtualizedContainerService.HintSize="712,2761.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Sequence – Open product category" sap:VirtualizedContainerService.HintSize="712,3144" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="productCards" />
       <Variable x:TypeArguments="x:String" Name="productsTextBefore" />
       <Variable x:TypeArguments="x:String" Name="productsTextAfter" />
+      <Variable x:TypeArguments="x:Boolean" Name="productContainerExists" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -98,13 +106,13 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message – Start category navigation" sap:VirtualizedContainerService.HintSize="649.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Category navigation started. Category: &quot; &amp; in_category]" />
-    <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" Browser="[in_browser]" DisplayName="Attach Browser – Open requested product category" sap:VirtualizedContainerService.HintSize="649.6,2284.8" sap2010:WorkflowViewState.IdRef="BrowserScope_1">
+    <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" Browser="[in_browser]" DisplayName="Attach Browser – Open requested product category" sap:VirtualizedContainerService.HintSize="649.6,2667.2" sap2010:WorkflowViewState.IdRef="BrowserScope_1">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="616,2176" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="616,2558.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -122,15 +130,30 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ab2dbcf2-90e1-4b28-9973-936038db4dba" InformativeScreenshot="7dd57d1b046aeece1b3dd3e87c493e66" Selector="&lt;webctrl parentid='navbarExample' tag='A' aaname='Home*' /&gt;" TimeoutMS="10000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ab2dbcf2-90e1-4b28-9973-936038db4dba" InformativeScreenshot="7dd57d1b046aeece1b3dd3e87c493e66" Selector="&lt;webctrl parentid='navbarExample' tag='A' aaname='Home*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CategoryElementTimeoutMS&quot;))]" WaitForReady="COMPLETE" />
               </ui:Click.Target>
             </ui:Click>
-            <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" DisplayName="Find Element – Wait for product container" sap:VirtualizedContainerService.HintSize="553.6,107.2" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_1" WaitVisible="False">
-              <ui:WaitUiElementAppear.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="25e80f02-a2b3-4553-9a09-7b9b34c1eee5" InformativeScreenshot="857b8439e5f9f9b32438c2317dc2a7db" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="10000" WaitForReady="NONE" />
-              </ui:WaitUiElementAppear.Target>
-            </ui:WaitUiElementAppear>
-            <ui:RetryScope DisplayName="Retry Scope – Wait for home product text" sap:VirtualizedContainerService.HintSize="553.6,489.6" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="60" RetryInterval="00:00:01">
+            <ui:UiElementExists DisplayName="Element Exists – Check product container availability" Exists="[productContainerExists]" sap:VirtualizedContainerService.HintSize="553.6,86.4" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+              <ui:UiElementExists.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2b3f493e-186f-49f9-a1a8-0309dc8c056b" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CategoryElementTimeoutMS&quot;))]" WaitForReady="NONE" />
+              </ui:UiElementExists.Target>
+            </ui:UiElementExists>
+            <If Condition="[Not productContainerExists]" DisplayName="If – Check product container is missing" sap:VirtualizedContainerService.HintSize="553.6,363.2" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Throw DisplayName="Throw – Report missing product container" Exception="[New System.TimeoutException(&#xD;&#xA;    in_Config(&quot;MissingProductContainerMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_7" />
+              </If.Else>
+            </If>
+            <ui:RetryScope DisplayName="Retry Scope – Wait for home product text" sap:VirtualizedContainerService.HintSize="553.6,489.6" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="[Convert.ToInt32(in_Config(&quot;HomeProductTextRetryCount&quot;))]" RetryInterval="[TimeSpan.FromSeconds(&#xD;&#xA;    Convert.ToDouble(in_Config(&quot;CategoryRetryIntervalSeconds&quot;))&#xD;&#xA;)]">
               <ui:RetryScope.ActivityBody>
                 <ActivityAction>
                   <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="449.6,198.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
@@ -141,7 +164,7 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read products before category change" sap:VirtualizedContainerService.HintSize="387.2,86.4" sap2010:WorkflowViewState.IdRef="GetValue_1">
                       <ui:GetValue.Target>
-                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="258d935c-2b84-45a1-8211-c4df6185153d" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="10000">
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="258d935c-2b84-45a1-8211-c4df6185153d" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CategoryElementTimeoutMS&quot;))]">
                           <ui:Target.WaitForReady>
                             <InArgument x:TypeArguments="ui:WaitForReady" />
                           </ui:Target.WaitForReady>
@@ -172,11 +195,11 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="40e70afb-2b80-4237-afc3-ea05ac2809c9" InformativeScreenshot="09c3466d9726f897eb19f385af6523a2" Selector="[&quot;&lt;webctrl tag='A' aaname='&quot; &amp; in_category.Trim() &amp; &quot;' /&gt;&quot;]" TimeoutMS="10000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="40e70afb-2b80-4237-afc3-ea05ac2809c9" InformativeScreenshot="09c3466d9726f897eb19f385af6523a2" Selector="[&quot;&lt;webctrl tag='A' aaname='&quot; &amp; in_category.Trim() &amp; &quot;' /&gt;&quot;]" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CategoryElementTimeoutMS&quot;))]" WaitForReady="COMPLETE" />
               </ui:Click.Target>
             </ui:Click>
             <ui:LogMessage DisplayName="Log Message – Report category selection" sap:VirtualizedContainerService.HintSize="553.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Category selected: &quot; &amp; in_category &amp; &quot;. Waiting for the product list to change.&quot;]" />
-            <ui:RetryScope DisplayName="Retry Scope – Wait for category products" sap:VirtualizedContainerService.HintSize="553.6,910.4" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="10" RetryInterval="[TimeSpan.FromSeconds(1)]">
+            <ui:RetryScope DisplayName="Retry Scope – Wait for category products" sap:VirtualizedContainerService.HintSize="553.6,910.4" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="[Convert.ToInt32(in_Config(&quot;CategoryProductsRetryCount&quot;))]" RetryInterval="[TimeSpan.FromSeconds(&#xD;&#xA;    Convert.ToDouble(in_Config(&quot;CategoryRetryIntervalSeconds&quot;))&#xD;&#xA;)]">
               <ui:RetryScope.ActivityBody>
                 <ActivityAction>
                   <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="512,619.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
@@ -193,7 +216,7 @@
                       </sap:WorkflowViewStateService.ViewState>
                       <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read products after category change" sap:VirtualizedContainerService.HintSize="387.2,86.4" sap2010:WorkflowViewState.IdRef="GetValue_2">
                         <ui:GetValue.Target>
-                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3614bad4-d040-4387-b2b5-dddcb454fd54" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="10000">
+                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3614bad4-d040-4387-b2b5-dddcb454fd54" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CategoryElementTimeoutMS&quot;))]">
                             <ui:Target.WaitForReady>
                               <InArgument x:TypeArguments="ui:WaitForReady" />
                             </ui:Target.WaitForReady>

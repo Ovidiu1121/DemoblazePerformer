@@ -3,11 +3,12 @@
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
     <x:Property Name="in_category" Type="InArgument(x:String)" />
     <x:Property Name="out_dt_Products" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,3320</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,3323.2</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ScrapeProducts_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -47,6 +48,7 @@
       <x:String>UiPath.CV.Activities</x:String>
       <x:String>UiPath.Shared.Activities</x:String>
       <x:String>UiPath.CV.Activities.Interfaces</x:String>
+      <x:String>System.Globalization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -118,7 +120,7 @@
       <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Sequence – Scrape category products" sap:VirtualizedContainerService.HintSize="668.8,3255.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Sequence – Scrape category products" sap:VirtualizedContainerService.HintSize="668.8,3258.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtProducts" />
       <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="productCards" />
@@ -135,15 +137,16 @@
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[in_browser]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_category">[in_category]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" Browser="[in_browser]" BrowserType="Chrome" DisplayName="Attach Browser – Attach to Demoblaze" sap:VirtualizedContainerService.HintSize="606.4,2403.2" sap2010:WorkflowViewState.IdRef="BrowserScope_1">
+    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" Browser="[in_browser]" BrowserType="Chrome" DisplayName="Attach Browser – Attach to Demoblaze" sap:VirtualizedContainerService.HintSize="606.4,2406.4" sap2010:WorkflowViewState.IdRef="BrowserScope_1">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Sequence – Extract and store product details" sap:VirtualizedContainerService.HintSize="572.8,2294.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Sequence – Extract and store product details" sap:VirtualizedContainerService.HintSize="572.8,2297.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -159,13 +162,13 @@
               </ui:FindChildren.Target>
             </ui:FindChildren>
             <ui:LogMessage DisplayName="Log Message – Report product card count" sap:VirtualizedContainerService.HintSize="510.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Product cards found for category &quot; &amp; in_category &amp; &quot;: &quot; &amp; productCards.Count().ToString()]" />
-            <ui:ForEach x:TypeArguments="ui:UiElement" CurrentIndex="{x:Null}" DisplayName="For Each – Read product details" sap:VirtualizedContainerService.HintSize="510.4,1873.6" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[productCards]">
+            <ui:ForEach x:TypeArguments="ui:UiElement" CurrentIndex="{x:Null}" DisplayName="For Each – Read product details" sap:VirtualizedContainerService.HintSize="510.4,1876.8" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[productCards]">
               <ui:ForEach.Body>
                 <ActivityAction x:TypeArguments="ui:UiElement">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="ui:UiElement" Name="productCard" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Sequence – Extract and store product details" sap:VirtualizedContainerService.HintSize="476.8,1685.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence DisplayName="Sequence – Extract and store product details" sap:VirtualizedContainerService.HintSize="476.8,1688.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="productNameElements" />
                       <Variable x:TypeArguments="x:String" Name="productName" />
@@ -276,24 +279,33 @@
                         </ui:Target>
                       </ui:GetAttribute.Target>
                     </ui:GetAttribute>
-                    <Assign DisplayName="Assign – Convert product price" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign DisplayName="Assign – Convert product price" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_1">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Decimal">[productPrice]</OutArgument>
                       </Assign.To>
                       <Assign.Value>
-                        <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(productPriceText.Replace("$", "").Trim(), System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                        <InArgument x:TypeArguments="x:Decimal" xml:space="preserve">[Decimal.Parse(
+    productPriceText.Replace(
+        in_Config("CurrencySymbol").ToString(),
+        String.Empty
+    ).Trim(),
+    System.Globalization.CultureInfo.InvariantCulture
+)]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <Assign DisplayName="Assign – Build absolute product URL" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign DisplayName="Assign – Build absolute product URL" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_2">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[productUrl]</OutArgument>
                       </Assign.To>
                       <Assign.Value>
-                        <InArgument x:TypeArguments="x:String">[New System.Uri(New System.Uri("https://www.demoblaze.com/"), productUrl.Trim()).AbsoluteUri]</InArgument>
+                        <InArgument x:TypeArguments="x:String" xml:space="preserve">[New System.Uri(
+    New System.Uri(in_Config("DemoblazeUrl").ToString()),
+    productUrl.Trim()
+).AbsoluteUri]</InArgument>
                       </Assign.Value>
                     </Assign>
                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {productName.Trim(), productPrice, productDescription.Trim(), productUrl}]" DataTable="[dtProducts]" DisplayName="Add Data Row – Store product details" sap:VirtualizedContainerService.HintSize="433.6,188" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
-                    <ui:LogMessage DisplayName="Log Message – Report scraped product" sap:VirtualizedContainerService.HintSize="433.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Product: &quot; &amp; productName &amp; &quot; | Price: &quot; &amp; productPriceText &amp; &quot; | Description: &quot; &amp; productDescription &amp; &quot; | URL: &quot; &amp; productUrl]" />
+                    <ui:LogMessage DisplayName="Log Message – Report scraped product" sap:VirtualizedContainerService.HintSize="433.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="[UiPath.Core.Activities.LogLevel.Trace]" Message="[&quot;Product: &quot; &amp; productName &amp;&#xA;&quot; | Price: &quot; &amp; productPriceText &amp;&#xA;&quot; | Description: &quot; &amp; productDescription &amp;&#xA;&quot; | URL: &quot; &amp; productUrl]" />
                   </Sequence>
                 </ActivityAction>
               </ui:ForEach.Body>

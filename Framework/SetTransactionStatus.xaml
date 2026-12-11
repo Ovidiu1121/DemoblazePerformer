@@ -10,12 +10,11 @@
     <x:Property sap2010:Annotation.AnnotationText="Sequential counter of transaction items." Name="io_TransactionNumber" Type="InOutArgument(x:Int32)" />
     <x:Property sap2010:Annotation.AnnotationText="Used to control the number of consecutive system exceptions." Name="io_ConsecutiveSystemExceptions" Type="InOutArgument(x:Int32)" />
     <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
-    <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,1258.4</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,1258.4</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>SetTransactionStatus_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="52">
@@ -149,18 +148,18 @@
               </sap:WorkflowViewStateService.ViewState>
               <Assign DisplayName="Assign - Set successful transaction status" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_13">
                 <Assign.To>
-                  <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("Status")]</OutArgument>
+                  <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusColumnName").ToString())]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:Object">["Successful"]</InArgument>
+                  <InArgument x:TypeArguments="x:Object">[in_Config("SuccessfulStatus").ToString()]</InArgument>
                 </Assign.Value>
               </Assign>
               <Assign DisplayName="Assign - Set successful transaction details" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_14">
                 <Assign.To>
-                  <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("Status_details")]</OutArgument>
+                  <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusDetailsColumnName").ToString())]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                  <InArgument x:TypeArguments="x:Object">[String.Empty]</InArgument>
                 </Assign.Value>
               </Assign>
               <ui:AddLogFields DisplayName="Add transaction log fields (Success)" sap:VirtualizedContainerService.HintSize="433.6,89.6" sap2010:WorkflowViewState.IdRef="AddLogFields_4">
@@ -282,15 +281,15 @@
                   </sap:WorkflowViewStateService.ViewState>
                   <Assign DisplayName="Assign - Set failed transaction status" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_15">
                     <Assign.To>
-                      <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("Status")]</OutArgument>
+                      <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusColumnName").ToString())]</OutArgument>
                     </Assign.To>
                     <Assign.Value>
-                      <InArgument x:TypeArguments="x:Object">["Failed"]</InArgument>
+                      <InArgument x:TypeArguments="x:Object">[in_Config("FailedStatus").ToString()]</InArgument>
                     </Assign.Value>
                   </Assign>
                   <Assign DisplayName="Assign - Set business exception details" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_16">
                     <Assign.To>
-                      <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("Status_details")]</OutArgument>
+                      <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusDetailsColumnName").ToString())]</OutArgument>
                     </Assign.To>
                     <Assign.Value>
                       <InArgument x:TypeArguments="x:Object">[in_BusinessException.Message]</InArgument>
@@ -332,7 +331,7 @@
                   <av:Size x:Key="ShapeSize">200,83.2</av:Size>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <Sequence sap2010:Annotation.AnnotationText="If a system exception occurs during the process, the transaction item's status is updated as Failed (Exception Type: Application)." DisplayName="System Exception" sap:VirtualizedContainerService.HintSize="572.8,2389.6" sap2010:WorkflowViewState.IdRef="Sequence_17">
+              <Sequence sap2010:Annotation.AnnotationText="If a system exception occurs during the process, the transaction item's status is updated as Failed (Exception Type: Application)." DisplayName="System Exception" sap:VirtualizedContainerService.HintSize="572.8,2391.2" sap2010:WorkflowViewState.IdRef="Sequence_17">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="x:String" Name="ScreenshotPath" />
                 </Sequence.Variables>
@@ -414,9 +413,9 @@
                     <InArgument x:TypeArguments="x:Int32">[io_ConsecutiveSystemExceptions+1]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <If Condition="[io_RetryNumber &gt;= Convert.ToInt32(in_Config(&quot;MaxRetryNumber&quot;))]" DisplayName="If - Check transaction retries are exhausted" sap:VirtualizedContainerService.HintSize="510.4,476" sap2010:WorkflowViewState.IdRef="If_7">
+                <If Condition="[io_RetryNumber &gt;= Convert.ToInt32(in_Config(&quot;MaxRetryNumber&quot;))]" DisplayName="If - Check transaction retries are exhausted" sap:VirtualizedContainerService.HintSize="510.4,477.6" sap2010:WorkflowViewState.IdRef="If_7">
                   <If.Then>
-                    <Sequence sap:VirtualizedContainerService.HintSize="476.8,292.8" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                    <Sequence sap:VirtualizedContainerService.HintSize="476.8,294.4" sap2010:WorkflowViewState.IdRef="Sequence_41">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -424,18 +423,21 @@
                       </sap:WorkflowViewStateService.ViewState>
                       <Assign DisplayName="Assign - Set system exception transaction status" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_17">
                         <Assign.To>
-                          <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("Status")]</OutArgument>
+                          <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusColumnName").ToString())]</OutArgument>
                         </Assign.To>
                         <Assign.Value>
-                          <InArgument x:TypeArguments="x:Object">["Failed"]</InArgument>
+                          <InArgument x:TypeArguments="x:Object">[in_Config("FailedStatus").ToString()]</InArgument>
                         </Assign.Value>
                       </Assign>
-                      <Assign DisplayName="Assign - Set system exception details" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_18">
+                      <Assign DisplayName="Assign - Set system exception details" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_18">
                         <Assign.To>
-                          <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("Status_details")]</OutArgument>
+                          <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusDetailsColumnName").ToString())]</OutArgument>
                         </Assign.To>
                         <Assign.Value>
-                          <InArgument x:TypeArguments="x:Object">["System exception: " &amp; in_SystemException.Message]</InArgument>
+                          <InArgument x:TypeArguments="x:Object" xml:space="preserve">[String.Format(
+    in_Config("SystemExceptionDetailsMessage").ToString(),
+    in_SystemException.Message
+)]</InArgument>
                         </Assign.Value>
                       </Assign>
                     </Sequence>
@@ -481,9 +483,7 @@
                       </sap:WorkflowViewStateService.ViewState>
                       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke CloseAllApplications workflow" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Framework\CloseAllApplications.xaml">
                         <ui:InvokeWorkflowFile.Arguments>
-                          <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">
-                            <VisualBasicValue x:TypeArguments="ui:Browser" ExpressionText="in_browser" />
-                          </InArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
                         </ui:InvokeWorkflowFile.Arguments>
                       </ui:InvokeWorkflowFile>
                     </Sequence>

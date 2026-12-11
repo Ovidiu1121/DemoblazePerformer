@@ -2,11 +2,12 @@
   <x:Members>
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
     <x:Property Name="in_selectedProduct" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,3023.2</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,3023.2</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>AddToCart_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -120,10 +121,10 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:NavigateTo Browser="{x:Null}" DisplayName="Navigate To – Open selected product" sap:VirtualizedContainerService.HintSize="411.2,85.6" sap2010:WorkflowViewState.IdRef="NavigateTo_1" Url="[in_selectedProduct(&quot;Url&quot;).ToString()]" />
+            <ui:NavigateTo Browser="{x:Null}" DisplayName="Navigate To – Open selected product" sap:VirtualizedContainerService.HintSize="411.2,85.6" sap2010:WorkflowViewState.IdRef="NavigateTo_1" Url="[in_selectedProduct(in_Config(&quot;ProductUrlColumnName&quot;).ToString()).ToString()]" />
             <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read product detail name" sap:VirtualizedContainerService.HintSize="411.2,107.2" sap2010:WorkflowViewState.IdRef="GetValue_3">
               <ui:GetValue.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c1cd4d13-8d53-4f2a-975b-86f050a6d69d" InformativeScreenshot="edfd83f35138a372ebfeeb72aa343335" Selector="&lt;webctrl tag='H2' /&gt;" TimeoutMS="30000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c1cd4d13-8d53-4f2a-975b-86f050a6d69d" InformativeScreenshot="edfd83f35138a372ebfeeb72aa343335" Selector="&lt;webctrl tag='H2' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;ProductDetailNameTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -135,7 +136,7 @@
             </ui:GetValue>
             <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read product detail description" sap:VirtualizedContainerService.HintSize="411.2,107.2" sap2010:WorkflowViewState.IdRef="GetValue_4">
               <ui:GetValue.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d4f0520e-b69e-43eb-9211-bc7f35773e4d" InformativeScreenshot="c4ae52938ab2f8d28121ed4f25f60688" Selector="&lt;webctrl parentid='more-information' tag='P' /&gt;" TimeoutMS="10000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d4f0520e-b69e-43eb-9211-bc7f35773e4d" InformativeScreenshot="c4ae52938ab2f8d28121ed4f25f60688" Selector="&lt;webctrl parentid='more-information' tag='P' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartElementTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -145,7 +146,7 @@
                 <OutArgument x:TypeArguments="x:String">[detailProductDescription]</OutArgument>
               </ui:GetValue.Value>
             </ui:GetValue>
-            <If Condition="[Not String.Equals(detailProductName.Trim(), in_selectedProduct(&quot;Name&quot;).ToString().Trim(), StringComparison.OrdinalIgnoreCase)]" DisplayName="If – Check product detail name" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_2">
+            <If Condition="[Not String.Equals(&#xA;    detailProductName.Trim(),&#xA;    in_selectedProduct(in_Config(&quot;ProductNameColumnName&quot;).ToString()).ToString().Trim(),&#xA;    StringComparison.OrdinalIgnoreCase&#xA;)]" DisplayName="If – Check product detail name" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_2">
               <If.Then>
                 <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_5">
                   <sap:WorkflowViewStateService.ViewState>
@@ -153,7 +154,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report product name mismatch" Exception="[New System.Exception(&quot;Product detail page does not match the selected product.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                  <Throw DisplayName="Throw – Report product name mismatch" Exception="[New UiPath.Core.BusinessRuleException(&#xA;    in_Config(&quot;ProductNameMismatchMessage&quot;).ToString()&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -166,7 +167,7 @@
                 </Sequence>
               </If.Else>
             </If>
-            <If Condition="[Not String.Equals(detailProductDescription.Trim(), in_selectedProduct(&quot;Description&quot;).ToString().Trim(), StringComparison.OrdinalIgnoreCase)]" DisplayName="If – Check product detail description" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_3">
+            <If Condition="[Not String.Equals(&#xA;    detailProductDescription.Trim(),&#xA;    in_selectedProduct(in_Config(&quot;ProductDescriptionColumnName&quot;).ToString()).ToString().Trim(),&#xA;    StringComparison.OrdinalIgnoreCase&#xA;)]" DisplayName="If – Check product detail description" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_3">
               <If.Then>
                 <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_7">
                   <sap:WorkflowViewStateService.ViewState>
@@ -174,7 +175,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report product description mismatch" Exception="[New System.Exception(&quot;Product description does not match the selected product.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                  <Throw DisplayName="Throw – Report product description mismatch" Exception="[New UiPath.Core.BusinessRuleException(&#xA;    in_Config(&quot;ProductDescriptionMismatchMessage&quot;).ToString()&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -205,7 +206,7 @@
             </ui:Click>
             <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read add to cart alert" sap:VirtualizedContainerService.HintSize="411.2,107.2" sap2010:WorkflowViewState.IdRef="GetValue_5">
               <ui:GetValue.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="73d8abd4-84dc-4828-bfde-698a0c5b0cfa" InformativeScreenshot="81e2df49b51100a1cd54b7f48c7e489d" Selector="&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='?*' role='text' /&gt;" TimeoutMS="10000" WaitForReady="NONE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="73d8abd4-84dc-4828-bfde-698a0c5b0cfa" InformativeScreenshot="81e2df49b51100a1cd54b7f48c7e489d" Selector="&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='?*' role='text' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartElementTimeoutMS&quot;))]" WaitForReady="NONE" />
               </ui:GetValue.Target>
               <ui:GetValue.Value>
                 <OutArgument x:TypeArguments="x:String">[addToCartAlertText]</OutArgument>
@@ -214,10 +215,10 @@
             <ui:LogMessage DisplayName="Log Message – Report add to cart alert" sap:VirtualizedContainerService.HintSize="411.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Add to cart alert text: [&quot; &amp; addToCartAlertText &amp; &quot;]&quot;]" />
             <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey – Dismiss product added alert" sap:VirtualizedContainerService.HintSize="411.2,154.4" sap2010:WorkflowViewState.IdRef="SendHotkey_1" Key="enter" KeyModifiers="None" SpecialKey="True">
               <ui:SendHotkey.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8f0f9fe6-a432-4555-a41d-e807b8daefd6" InformativeScreenshot="d745aa058834971598e395a1f80112da" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='STORE – Google Chrome' /&gt;&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" TimeoutMS="10000" WaitForReady="NONE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8f0f9fe6-a432-4555-a41d-e807b8daefd6" InformativeScreenshot="d745aa058834971598e395a1f80112da" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='STORE – Google Chrome' /&gt;&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartElementTimeoutMS&quot;))]" WaitForReady="NONE" />
               </ui:SendHotkey.Target>
             </ui:SendHotkey>
-            <If Condition="[Not String.Equals(&#xA;    If(addToCartAlertText, String.Empty).Trim(),&#xA;    &quot;Product added.&quot;,&#xA;    StringComparison.OrdinalIgnoreCase)]" DisplayName="If – Check add to cart confirmation" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_4">
+            <If Condition="[Not String.Equals(&#xD;&#xA;    If(addToCartAlertText, String.Empty).Trim().TrimEnd(&quot;.&quot;c),&#xD;&#xA;    in_Config(&quot;AddToCartConfirmationText&quot;).ToString().Trim().TrimEnd(&quot;.&quot;c),&#xD;&#xA;    StringComparison.OrdinalIgnoreCase&#xD;&#xA;)]" DisplayName="If – Check add to cart confirmation" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_4">
               <If.Then>
                 <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_9">
                   <sap:WorkflowViewStateService.ViewState>
@@ -225,7 +226,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report unexpected add to cart response" Exception="[New System.Exception(&#xA;    &quot;Adding the product to the cart was not confirmed. Alert text: [&quot; &amp;&#xA;    addToCartAlertText &amp; &quot;]&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_4" />
+                  <Throw DisplayName="Throw – Report unexpected add to cart response" Exception="[New System.Exception(&#xA;    String.Format(&#xA;        in_Config(&quot;UnexpectedAddToCartResponseMessage&quot;).ToString(),&#xA;        addToCartAlertText&#xA;    )&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_4" />
                 </Sequence>
               </If.Then>
               <If.Else>

@@ -5,11 +5,12 @@
     <x:Property Name="in_confirmationScreenshotPath" Type="InArgument(x:String)" />
     <x:Property Name="out_orderId" Type="OutArgument(x:String)" />
     <x:Property Name="out_orderTotal" Type="OutArgument(x:Decimal)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,3796</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,3796</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ProcessOrderConfirmation_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -118,7 +119,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read order confirmation" sap:VirtualizedContainerService.HintSize="433.6,107.2" sap2010:WorkflowViewState.IdRef="GetValue_2">
               <ui:GetValue.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="79502c12-6b1d-4be8-bfa0-467baa608377" InformativeScreenshot="09e0d0d2bc2889d9f11e65fc9776df72" Selector="&lt;webctrl tag='H2' aaname='Thank you for your purchase!' /&gt;" TimeoutMS="30000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="79502c12-6b1d-4be8-bfa0-467baa608377" InformativeScreenshot="09e0d0d2bc2889d9f11e65fc9776df72" Selector="&lt;webctrl tag='H2' aaname='Thank you for your purchase!' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;OrderConfirmationTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -128,7 +129,7 @@
                 <OutArgument x:TypeArguments="x:String">[orderConfirmationText]</OutArgument>
               </ui:GetValue.Value>
             </ui:GetValue>
-            <If Condition="[Not String.Equals(&#xA;    Convert.ToString(orderConfirmationText).Trim(),&#xA;    &quot;Thank you for your purchase!&quot;,&#xA;    StringComparison.OrdinalIgnoreCase)]" DisplayName="If – Check order confirmation message" sap:VirtualizedContainerService.HintSize="433.6,363.2" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[Not String.Equals(&#xD;&#xA;    Convert.ToString(orderConfirmationText).Trim(),&#xD;&#xA;    in_Config(&quot;OrderConfirmationText&quot;).ToString(),&#xD;&#xA;    StringComparison.OrdinalIgnoreCase&#xD;&#xA;)]" DisplayName="If – Check order confirmation message" sap:VirtualizedContainerService.HintSize="433.6,363.2" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
                 <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_2">
                   <sap:WorkflowViewStateService.ViewState>
@@ -136,7 +137,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report unexpected order confirmation" Exception="[New System.Exception(&quot;The expected purchase confirmation message was not received.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                  <Throw DisplayName="Throw – Report unexpected order confirmation" Exception="[New System.Exception(&#xD;&#xA;    in_Config(&quot;UnexpectedOrderConfirmationMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -145,7 +146,7 @@
             </If>
             <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read order confirmation details" sap:VirtualizedContainerService.HintSize="433.6,107.2" sap2010:WorkflowViewState.IdRef="GetValue_1">
               <ui:GetValue.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1de60809-3b33-47a8-af85-b3ddf11737f5" InformativeScreenshot="1a92f35fbf7523f5d1dc61bc8296d876" Selector="&lt;webctrl tag='P' class='lead text-muted*' /&gt;" TimeoutMS="30000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1de60809-3b33-47a8-af85-b3ddf11737f5" InformativeScreenshot="1a92f35fbf7523f5d1dc61bc8296d876" Selector="&lt;webctrl tag='P' class='lead text-muted*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;OrderConfirmationTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -162,7 +163,7 @@
               <Assign.Value>
                 <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.Text.RegularExpressions.Regex.Match(
     Convert.ToString(orderDetailsText),
-    "\bId:\s*([0-9]+)"
+    in_Config("OrderIdRegex").ToString()
 ).Groups(1).Value]</InArgument>
               </Assign.Value>
             </Assign>
@@ -174,7 +175,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report missing order ID" Exception="[New System.Exception(&quot;The purchase confirmation does not contain a valid order ID.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                  <Throw DisplayName="Throw – Report missing order ID" Exception="[New System.Exception(&#xD;&#xA;    in_Config(&quot;MissingOrderIdMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -188,7 +189,7 @@
               <Assign.Value>
                 <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.Text.RegularExpressions.Regex.Match(
     Convert.ToString(orderDetailsText),
-    "Amount:\s*([0-9]+(?:\.[0-9]+)?)\s*USD"
+    in_Config("OrderAmountRegex").ToString()
 ).Groups(1).Value]</InArgument>
               </Assign.Value>
             </Assign>
@@ -200,7 +201,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report invalid order amount" Exception="[New System.Exception(&quot;The purchase confirmation does not contain a valid amount in USD.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                  <Throw DisplayName="Throw – Report invalid order amount" Exception="[New System.Exception(&#xD;&#xA;    in_Config(&quot;InvalidOrderAmountMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -223,7 +224,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report order total mismatch" Exception="[New System.Exception(&#xA;    &quot;Order total mismatch. Expected: &quot; &amp; in_expectedTotal.ToString() &amp;&#xA;    &quot; USD; confirmed: &quot; &amp; out_orderTotal.ToString() &amp; &quot; USD.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_4" />
+                  <Throw DisplayName="Throw – Report order total mismatch" Exception="[New System.Exception(&#xD;&#xA;    String.Format(&#xD;&#xA;        in_Config(&quot;OrderTotalMismatchMessage&quot;).ToString(),&#xD;&#xA;        in_expectedTotal.ToString(),&#xD;&#xA;        out_orderTotal.ToString()&#xD;&#xA;    )&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_4" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -268,7 +269,7 @@
             </ui:Click>
             <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" ContinueOnError="False" DisplayName="Find Element – Wait for home page catalog" sap:VirtualizedContainerService.HintSize="433.6,107.2" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_1" WaitVisible="True">
               <ui:WaitUiElementAppear.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="aa26e383-4259-4712-968b-de925540ef3e" InformativeScreenshot="bc150c463cc19a643b04ec3f730145dd" Selector="&lt;webctrl id='cat' tag='A' /&gt;" TimeoutMS="30000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="aa26e383-4259-4712-968b-de925540ef3e" InformativeScreenshot="bc150c463cc19a643b04ec3f730145dd" Selector="&lt;webctrl id='cat' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;OrderConfirmationTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>

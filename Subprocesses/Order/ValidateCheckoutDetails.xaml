@@ -6,11 +6,12 @@
     <x:Property Name="in_cardNumber" Type="InArgument(x:String)" />
     <x:Property Name="in_expirationMonth" Type="InArgument(x:String)" />
     <x:Property Name="in_expirationYear" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,2114.4</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,2114.4</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ValidateCheckoutDetails_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -103,7 +104,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Throw – Report missing checkout details" Exception="[New BusinessRuleException(&quot;Checkout details are incomplete. All fields are required.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <Throw DisplayName="Throw – Report missing checkout details" Exception="[New UiPath.Core.BusinessRuleException(&#xD;&#xA;    in_Config(&quot;MissingCheckoutDetailsMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Then>
       <If.Else>
@@ -116,7 +117,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(in_customerName.Trim(), &quot;^\p{L}[\p{L}\p{M} '\u2019-]*$&quot;) OrElse&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(in_country.Trim(), &quot;^\p{L}[\p{L}\p{M} '\u2019-]*$&quot;) OrElse&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(in_city.Trim(), &quot;^\p{L}[\p{L}\p{M} '\u2019-]*$&quot;)]" DisplayName="If – Check invalid customer text fields" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_2">
+    <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    in_customerName.Trim(),&#xD;&#xA;    in_Config(&quot;CheckoutTextRegex&quot;).ToString()&#xD;&#xA;) OrElse&#xD;&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    in_country.Trim(),&#xD;&#xA;    in_Config(&quot;CheckoutTextRegex&quot;).ToString()&#xD;&#xA;) OrElse&#xD;&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    in_city.Trim(),&#xD;&#xA;    in_Config(&quot;CheckoutTextRegex&quot;).ToString()&#xD;&#xA;)]" DisplayName="If – Check invalid customer text fields" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
@@ -124,14 +125,14 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Throw – Report invalid customer text fields" Exception="[New BusinessRuleException(&quot;Name, country and city must start with a letter and contain only letters, spaces, apostrophes or hyphens.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
+          <Throw DisplayName="Throw – Report invalid customer text fields" Exception="[New UiPath.Core.BusinessRuleException(&#xD;&#xA;    in_Config(&quot;InvalidCustomerTextMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
         </Sequence>
       </If.Then>
       <If.Else>
         <Sequence sap2010:WorkflowViewState.IdRef="Sequence_5" />
       </If.Else>
     </If>
-    <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(in_cardNumber.Trim(), &quot;\A[0-9]+\z&quot;) OrElse&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(in_expirationMonth.Trim(), &quot;\A(0?[1-9]|1[0-2])\z&quot;) OrElse&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(in_expirationYear.Trim(), &quot;\A[0-9]{4}\z&quot;)]" DisplayName="If – Check invalid payment details format" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_3">
+    <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    in_cardNumber.Trim(),&#xD;&#xA;    in_Config(&quot;CardNumberRegex&quot;).ToString()&#xD;&#xA;) OrElse&#xD;&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    in_expirationMonth.Trim(),&#xD;&#xA;    in_Config(&quot;ExpirationMonthRegex&quot;).ToString()&#xD;&#xA;) OrElse&#xD;&#xA;Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    in_expirationYear.Trim(),&#xD;&#xA;    in_Config(&quot;ExpirationYearRegex&quot;).ToString()&#xD;&#xA;)]" DisplayName="If – Check invalid payment details format" sap:VirtualizedContainerService.HintSize="411.2,363.2" sap2010:WorkflowViewState.IdRef="If_3">
       <If.Then>
         <Sequence sap:VirtualizedContainerService.HintSize="377.6,180" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
@@ -139,7 +140,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Throw – Report invalid payment details format" Exception="[New BusinessRuleException(&quot;Card number must contain only digits. Expiration month must be between 1 and 12, and expiration year must contain exactly four digits.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
+          <Throw DisplayName="Throw – Report invalid payment details format" Exception="[New UiPath.Core.BusinessRuleException(&#xD;&#xA;    in_Config(&quot;InvalidPaymentDetailsMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
         </Sequence>
       </If.Then>
       <If.Else>
@@ -154,7 +155,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Throw – Report expired payment card" Exception="[New UiPath.Core.BusinessRuleException(&quot;The payment card expiration date is in the past.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_4" />
+          <Throw DisplayName="Throw – Report expired payment card" Exception="[New UiPath.Core.BusinessRuleException(&#xD;&#xA;    in_Config(&quot;ExpiredPaymentCardMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_4" />
         </Sequence>
       </If.Then>
       <If.Else>

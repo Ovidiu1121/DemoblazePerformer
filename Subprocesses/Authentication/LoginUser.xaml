@@ -5,6 +5,7 @@
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
     <x:Property Name="out_loginSucceeded" Type="OutArgument(x:Boolean)" />
     <x:Property Name="out_errorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -145,7 +146,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2ea3bbbc-ac42-4619-9525-494e6e696cb7" InformativeScreenshot="282ec9b7173ed19819f545216c19da89" Selector="&lt;webctrl id='login*' tag='A' /&gt;" TimeoutMS="10000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2ea3bbbc-ac42-4619-9525-494e6e696cb7" InformativeScreenshot="282ec9b7173ed19819f545216c19da89" Selector="&lt;webctrl id='login*' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;AuthenticationElementTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -154,7 +155,7 @@
             </ui:Click>
             <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into – Enter username" EmptyField="True" sap:VirtualizedContainerService.HintSize="1765.6,156" sap2010:WorkflowViewState.IdRef="TypeInto_2" SendWindowMessages="False" SimulateType="False" Text="[in_username]">
               <ui:TypeInto.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="58583546-9530-462b-b439-2138b81615c3" InformativeScreenshot="302072f64b33883bb1789acc6f18c909" Selector="&lt;webctrl id='loginusername' tag='INPUT' /&gt;" TimeoutMS="10000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="58583546-9530-462b-b439-2138b81615c3" InformativeScreenshot="302072f64b33883bb1789acc6f18c909" Selector="&lt;webctrl id='loginusername' tag='INPUT' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;AuthenticationElementTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -163,7 +164,7 @@
             </ui:TypeInto>
             <ui:TypeSecureText AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Private: Type Secure Text – Enter password" EmptyField="True" sap:VirtualizedContainerService.HintSize="1765.6,107.2" sap2010:WorkflowViewState.IdRef="TypeSecureText_2" SecureText="[in_password]" SendWindowMessages="False" SimulateType="False">
               <ui:TypeSecureText.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e6c2fc9c-7a1d-41e6-81bd-4499e5f0fbf6" InformativeScreenshot="90582b52fd670bdac7950bca48abf06d" Selector="&lt;webctrl id='loginpassword' tag='INPUT' /&gt;" TimeoutMS="10000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e6c2fc9c-7a1d-41e6-81bd-4499e5f0fbf6" InformativeScreenshot="90582b52fd670bdac7950bca48abf06d" Selector="&lt;webctrl id='loginpassword' tag='INPUT' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;AuthenticationElementTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -182,7 +183,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9baec78c-9f83-43e5-b418-7bf13a34d36b" InformativeScreenshot="e7003ae922e83cce913329892419fb1d" Selector="&lt;webctrl id='logInModal' tag='DIV' /&gt;&lt;webctrl tag='BUTTON' aaname='Log in' /&gt;" TimeoutMS="10000" WaitForReady="NONE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9baec78c-9f83-43e5-b418-7bf13a34d36b" InformativeScreenshot="e7003ae922e83cce913329892419fb1d" Selector="&lt;webctrl id='logInModal' tag='DIV' /&gt;&lt;webctrl tag='BUTTON' aaname='Log in' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;AuthenticationElementTimeoutMS&quot;))]" WaitForReady="NONE" />
               </ui:Click.Target>
             </ui:Click>
             <ui:LogMessage DisplayName="Log Message – Confirm submit click completed" sap:VirtualizedContainerService.HintSize="1765.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Submit login click completed.&quot;]" />
@@ -201,7 +202,7 @@
                 <PickBranch.Trigger>
                   <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" WaitVisible="{x:Null}" ContinueOnError="False" DisplayName="Find Element – Wait for welcome" sap:VirtualizedContainerService.HintSize="333.6,86.4" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_3">
                     <ui:WaitUiElementAppear.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="18b79a86-f648-4012-9c90-bb18e8e64c56" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="30000" WaitForReady="NONE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="18b79a86-f648-4012-9c90-bb18e8e64c56" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;LoginResultTimeoutMS&quot;))]" WaitForReady="NONE" />
                     </ui:WaitUiElementAppear.Target>
                   </ui:WaitUiElementAppear>
                 </PickBranch.Trigger>
@@ -213,7 +214,7 @@
                   </sap:WorkflowViewStateService.ViewState>
                   <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read logged-in user" sap:VirtualizedContainerService.HintSize="510.4,107.2" sap2010:WorkflowViewState.IdRef="GetValue_6">
                     <ui:GetValue.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="34b3fcfa-5be7-4ec5-a4cd-012d6a824fdc" InformativeScreenshot="8e5f31c64f088c99ee089fede812e4f4" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="5000" WaitForReady="NONE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="34b3fcfa-5be7-4ec5-a4cd-012d6a824fdc" InformativeScreenshot="8e5f31c64f088c99ee089fede812e4f4" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;SessionCheckTimeoutMS&quot;))]" WaitForReady="NONE" />
                     </ui:GetValue.Target>
                     <ui:GetValue.Value>
                       <OutArgument x:TypeArguments="x:String">[welcomeText]</OutArgument>
@@ -245,7 +246,7 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Throw DisplayName="Throw – Report unexpected user" Exception="[New System.Exception(&quot;The logged-in user does not match the expected account.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_14" />
+                        <Throw DisplayName="Throw – Report unexpected user" Exception="[New System.Exception(&#xD;&#xA;    in_Config(&quot;UnexpectedLoggedInUserMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_14" />
                       </Sequence>
                     </If.Else>
                   </If>
@@ -260,7 +261,7 @@
                 <PickBranch.Trigger>
                   <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" WaitVisible="{x:Null}" ContinueOnError="False" DisplayName="Find Element – Wait for login alert" sap:VirtualizedContainerService.HintSize="333.6,86.4" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_4">
                     <ui:WaitUiElementAppear.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="87c60a92-def8-4bd4-baff-dd0d1bacb5c4" Selector="&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" TimeoutMS="30000" WaitForReady="NONE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="87c60a92-def8-4bd4-baff-dd0d1bacb5c4" Selector="&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;LoginResultTimeoutMS&quot;))]" WaitForReady="NONE" />
                     </ui:WaitUiElementAppear.Target>
                   </ui:WaitUiElementAppear>
                 </PickBranch.Trigger>
@@ -276,7 +277,7 @@
                   <ui:LogMessage DisplayName="Log Message – Report login alert detected" sap:VirtualizedContainerService.HintSize="433.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_22" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Login error alert detected. Reading rejection reason.&quot;]" />
                   <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read login error" sap:VirtualizedContainerService.HintSize="433.6,107.2" sap2010:WorkflowViewState.IdRef="GetValue_8">
                     <ui:GetValue.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0ee0dc6f-4a9d-4f4a-b62f-9c5e5ab5d59e" InformativeScreenshot="5af8d519c769da11dfb1afa010dbe9be" Selector="&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='*' role='text' /&gt;" TimeoutMS="5000" WaitForReady="NONE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0ee0dc6f-4a9d-4f4a-b62f-9c5e5ab5d59e" InformativeScreenshot="5af8d519c769da11dfb1afa010dbe9be" Selector="&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='*' role='text' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;SessionCheckTimeoutMS&quot;))]" WaitForReady="NONE" />
                     </ui:GetValue.Target>
                     <ui:GetValue.Value>
                       <OutArgument x:TypeArguments="x:String">[loginErrorMessage]</OutArgument>
@@ -284,7 +285,7 @@
                   </ui:GetValue>
                   <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" DisplayName="Send Hotkey – Dismiss login error alert" sap:VirtualizedContainerService.HintSize="433.6,154.4" sap2010:WorkflowViewState.IdRef="SendHotkey_3" Key="enter" KeyModifiers="None" SendWindowMessages="False" SpecialKey="True">
                     <ui:SendHotkey.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7ed76783-5f75-4f91-9ec6-689a4a5d24d3" InformativeScreenshot="26c539b302789f942b1469a7e5f1b3a9" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='STORE*' /&gt;&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" TimeoutMS="5000" WaitForReady="NONE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7ed76783-5f75-4f91-9ec6-689a4a5d24d3" InformativeScreenshot="26c539b302789f942b1469a7e5f1b3a9" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='STORE*' /&gt;&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;SessionCheckTimeoutMS&quot;))]" WaitForReady="NONE" />
                     </ui:SendHotkey.Target>
                   </ui:SendHotkey>
                   <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click – Close rejected login form" sap:VirtualizedContainerService.HintSize="433.6,107.2" sap2010:WorkflowViewState.IdRef="Click_9" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="False" UnblockInput="False">
@@ -299,7 +300,7 @@
                       </ui:CursorPosition>
                     </ui:Click.CursorPosition>
                     <ui:Click.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3292ad6b-575c-42bf-a6c9-e45ed92f3ef4" InformativeScreenshot="cf15a428dead2e95bf844cec22aab5e3" Selector="&lt;webctrl aaname='Close' parentid='logInModal' tag='BUTTON' /&gt;" TimeoutMS="5000" WaitForReady="NONE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3292ad6b-575c-42bf-a6c9-e45ed92f3ef4" InformativeScreenshot="cf15a428dead2e95bf844cec22aab5e3" Selector="&lt;webctrl aaname='Close' parentid='logInModal' tag='BUTTON' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;SessionCheckTimeoutMS&quot;))]" WaitForReady="NONE" />
                     </ui:Click.Target>
                   </ui:Click>
                   <Assign DisplayName="Assign – Store login rejection reason" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_10">
@@ -320,9 +321,9 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <PickBranch.Trigger>
-                  <Delay DisplayName="Delay – Set login timeout" Duration="00:00:45" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                  <Delay DisplayName="Delay – Set login timeout" Duration="[TimeSpan.FromSeconds(&#xD;&#xA;    Convert.ToDouble(in_Config(&quot;LoginTimeoutSeconds&quot;))&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Delay_2" />
                 </PickBranch.Trigger>
-                <Throw DisplayName="Throw – Report login timeout" Exception="[New System.Exception(&quot;Login could not be confirmed within the configured timeout.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_16" />
+                <Throw DisplayName="Throw – Report login timeout" Exception="[New System.Exception(&#xD;&#xA;    in_Config(&quot;LoginTimeoutMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_16" />
               </PickBranch>
             </Pick>
           </Sequence>

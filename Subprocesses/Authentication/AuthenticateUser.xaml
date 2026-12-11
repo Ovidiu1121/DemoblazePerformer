@@ -2,11 +2,12 @@
   <x:Members>
     <x:Property Name="in_websiteUrl" Type="InArgument(x:String)" />
     <x:Property Name="out_browser" Type="OutArgument(ui:Browser)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1040,3438.4</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,3560</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>AuthenticateUser_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -90,12 +91,12 @@
       <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Sequence – Authenticate user" sap:VirtualizedContainerService.HintSize="924,3373.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Sequence – Authenticate user" sap:VirtualizedContainerService.HintSize="924,3495.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="loginUsername" />
       <Variable x:TypeArguments="x:Boolean" Default="False" Name="credentialsProvided" />
       <Variable x:TypeArguments="x:Int32" Default="0" Name="loginAttempt" />
-      <Variable x:TypeArguments="x:Int32" Default="3" Name="maxLoginAttempts" />
+      <Variable x:TypeArguments="x:Int32" Name="maxLoginAttempts" />
       <Variable x:TypeArguments="x:Boolean" Default="False" Name="loginSucceeded" />
       <Variable x:TypeArguments="x:String" Default="[String.Empty]" Name="loginErrorMessage" />
     </Sequence.Variables>
@@ -105,6 +106,14 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message – Start authentication" sap:VirtualizedContainerService.HintSize="861.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Authentication started.&quot;]" />
+    <Assign DisplayName="Assign - Initialize maximum login attempts" sap:VirtualizedContainerService.HintSize="861.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[maxLoginAttempts]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(in_Config("MaxLoginAttempts"))]</InArgument>
+      </Assign.Value>
+    </Assign>
     <ui:OpenBrowser AutomaticallyDownloadWebDriver="{x:Null}" CommunicationMethod="{x:Null}" Hidden="{x:Null}" NewSession="{x:Null}" Private="{x:Null}" BrowserType="Chrome" DisplayName="Open Browser – Open Demoblaze" sap:VirtualizedContainerService.HintSize="861.6,2896.8" sap2010:WorkflowViewState.IdRef="OpenBrowser_1" UiBrowser="[out_browser]" Url="[in_websiteUrl]">
       <ui:OpenBrowser.Body>
         <ActivityAction x:TypeArguments="x:Object">
@@ -134,7 +143,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <p:RequestCredential Password="{x:Null}" DisplayName="Request Credential – Read login credentials" sap:VirtualizedContainerService.HintSize="626.4,24.8" sap2010:WorkflowViewState.IdRef="RequestCredential_1" Message="Introdu datele contului de test Demoblaze." PasswordSecureString="[loginPassword]" Result="[credentialsProvided]" Title="Demoblaze login" Username="[loginUsername]" />
+                    <p:RequestCredential Password="{x:Null}" DisplayName="Request Credential – Read login credentials" sap:VirtualizedContainerService.HintSize="626.4,24.8" sap2010:WorkflowViewState.IdRef="RequestCredential_1" Message="[in_Config(&quot;CredentialDialogMessage&quot;).ToString()]" PasswordSecureString="[loginPassword]" Result="[credentialsProvided]" Title="[in_Config(&quot;CredentialDialogTitle&quot;).ToString()]" Username="[loginUsername]" />
                     <If Condition="[credentialsProvided]" DisplayName="If – Check whether credentials were submitted" sap:VirtualizedContainerService.HintSize="626.4,1852.8" sap2010:WorkflowViewState.IdRef="If_1">
                       <If.Then>
                         <Sequence sap:VirtualizedContainerService.HintSize="592.8,1489.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
@@ -164,10 +173,10 @@
                                     <OutArgument x:TypeArguments="x:String">[loginErrorMessage]</OutArgument>
                                   </Assign.To>
                                   <Assign.Value>
-                                    <InArgument x:TypeArguments="x:String">Username and password are required.</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[in_Config("MissingCredentialsMessage").ToString()]</InArgument>
                                   </Assign.Value>
                                 </Assign>
-                                <ui:LogMessage DisplayName="Log Message – Report missing credentials" sap:VirtualizedContainerService.HintSize="433.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;Username and password are required. Attempt &quot; &amp;&#xA;loginAttempt.ToString() &amp; &quot; of &quot; &amp; maxLoginAttempts.ToString() &amp; &quot;.&quot;]" />
+                                <ui:LogMessage DisplayName="Log Message – Report missing credentials" sap:VirtualizedContainerService.HintSize="433.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[in_Config(&quot;MissingCredentialsMessage&quot;).ToString() &amp;&#xA;&quot; Attempt &quot; &amp; loginAttempt.ToString() &amp;&#xA;&quot; of &quot; &amp; maxLoginAttempts.ToString() &amp; &quot;.&quot;]" />
                               </Sequence>
                             </If.Then>
                             <If.Else>
@@ -188,6 +197,7 @@
                                       <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[out_browser]</InArgument>
                                       <InArgument x:TypeArguments="x:String" x:Key="in_username">[loginUsername]</InArgument>
                                       <OutArgument x:TypeArguments="x:Boolean" x:Key="out_isExpectedUserLoggedIn">[loginSucceeded]</OutArgument>
+                                      <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
                                     </ui:InvokeWorkflowFile.Arguments>
                                   </ui:InvokeWorkflowFile>
                                   <If Condition="[Not loginSucceeded]" DisplayName="If – Check whether login is required" sap:VirtualizedContainerService.HintSize="410.4,386.4" sap2010:WorkflowViewState.IdRef="If_5">
@@ -200,11 +210,24 @@
                                         </sap:WorkflowViewStateService.ViewState>
                                         <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - Login User" sap:VirtualizedContainerService.HintSize="333.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Subprocesses\Authentication\LoginUser.xaml">
                                           <ui:InvokeWorkflowFile.Arguments>
-                                            <InArgument x:TypeArguments="x:String" x:Key="in_username">[loginUsername]</InArgument>
-                                            <InArgument x:TypeArguments="ss:SecureString" x:Key="in_password">[loginPassword]</InArgument>
-                                            <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[out_browser]</InArgument>
-                                            <OutArgument x:TypeArguments="x:Boolean" x:Key="out_loginSucceeded">[loginSucceeded]</OutArgument>
-                                            <OutArgument x:TypeArguments="x:String" x:Key="out_errorMessage">[loginErrorMessage]</OutArgument>
+                                            <InArgument x:TypeArguments="x:String" x:Key="in_username">
+                                              <VisualBasicValue x:TypeArguments="x:String" ExpressionText="loginUsername" />
+                                            </InArgument>
+                                            <InArgument x:TypeArguments="ss:SecureString" x:Key="in_password">
+                                              <VisualBasicValue x:TypeArguments="ss:SecureString" ExpressionText="loginPassword" />
+                                            </InArgument>
+                                            <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">
+                                              <VisualBasicValue x:TypeArguments="ui:Browser" ExpressionText="out_browser" />
+                                            </InArgument>
+                                            <OutArgument x:TypeArguments="x:Boolean" x:Key="out_loginSucceeded">
+                                              <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="loginSucceeded" />
+                                            </OutArgument>
+                                            <OutArgument x:TypeArguments="x:String" x:Key="out_errorMessage">
+                                              <VisualBasicReference x:TypeArguments="x:String" ExpressionText="loginErrorMessage" />
+                                            </OutArgument>
+                                            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
+                                              <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="in_Config" />
+                                            </InArgument>
                                           </ui:InvokeWorkflowFile.Arguments>
                                         </ui:InvokeWorkflowFile>
                                       </Sequence>
@@ -232,7 +255,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Throw DisplayName="Throw – Report cancelled authentication" Exception="[New System.Exception(&quot;Authentication cancelled by the user.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                          <Throw DisplayName="Throw – Report cancelled authentication" Exception="[New System.Exception(&#xA;    in_Config(&quot;AuthenticationCancelledMessage&quot;).ToString()&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
                         </Sequence>
                       </If.Else>
                     </If>
@@ -248,7 +271,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report exhausted login attempts" Exception="[New UiPath.Core.BusinessRuleException(&#xA;    &quot;Authentication failed after &quot; &amp; maxLoginAttempts.ToString() &amp;&#xA;    &quot; attempts. Last reason: &quot; &amp; loginErrorMessage)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                  <Throw DisplayName="Throw – Report exhausted login attempts" Exception="[New UiPath.Core.BusinessRuleException(&#xA;    String.Format(&#xA;        in_Config(&quot;AuthenticationFailedMessage&quot;).ToString(),&#xA;        maxLoginAttempts,&#xA;        loginErrorMessage&#xA;    )&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
                 </Sequence>
               </If.Then>
               <If.Else>

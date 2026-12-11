@@ -6,11 +6,12 @@
     <x:Property Name="out_confirmationScreenshotPath" Type="OutArgument(x:String)" />
     <x:Property Name="in_checkoutDetailsPath" Type="InArgument(x:String)" />
     <x:Property Name="in_dt_ExpectedCart" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,1629.6</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,1629.6</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>CompletePurchase_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -134,22 +135,23 @@
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="x:Decimal" xml:space="preserve">[in_dt_ExpectedCart.AsEnumerable().Sum(
-    Function(row) Convert.ToDecimal(row("Price")) *
-                  Convert.ToInt32(row("Quantity")))]</InArgument>
+    Function(row) Convert.ToDecimal(row(in_Config("ProductPriceColumnName").ToString())) *
+                  Convert.ToInt32(row(in_Config("CartQuantityColumnName").ToString()))
+)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder – Ensure order screenshots folder" sap:VirtualizedContainerService.HintSize="433.6,80.8" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;Output&quot;, &quot;Screenshots&quot;)]" />
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder – Ensure order screenshots folder" sap:VirtualizedContainerService.HintSize="433.6,80.8" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[System.IO.Path.GetFullPath(&#xD;&#xA;    in_Config(&quot;OrderScreenshotsFolder&quot;).ToString()&#xD;&#xA;)]" />
     <Assign DisplayName="Assign – Build confirmation screenshot path" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[confirmationScreenshotPath]</OutArgument>
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.IO.Path.Combine(
-    Environment.CurrentDirectory,
-    "Data",
-    "Output",
-    "Screenshots",
-    "OrderConfirmation_" &amp; DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") &amp; ".png")]</InArgument>
+    System.IO.Path.GetFullPath(in_Config("OrderScreenshotsFolder").ToString()),
+    in_Config("OrderScreenshotFilePrefix").ToString() &amp;
+    DateTime.Now.ToString(in_Config("OrderScreenshotDateFormat").ToString()) &amp;
+    in_Config("OrderScreenshotFileExtension").ToString()
+)]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:ReadTextFile File="{x:Null}" Content="[checkoutDetailsText]" DisplayName="Read Text File – Read checkout details" FileName="[Path.GetFullPath(in_checkoutDetailsPath)]" sap:VirtualizedContainerService.HintSize="433.6,80.8" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
@@ -163,17 +165,42 @@
     </Assign>
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="PlaceOrder.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="433.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Subprocesses\Order\PlaceOrder.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[in_browser]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_customerName">[Convert.ToString(checkoutDetails("CustomerName"))]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_country">[Convert.ToString(checkoutDetails("Country"))]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_city">[Convert.ToString(checkoutDetails("City"))]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_cardNumber">[Convert.ToString(checkoutDetails("CardNumber"))]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_expirationMonth">[Convert.ToString(checkoutDetails("ExpirationMonth"))]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_expirationYear">[Convert.ToString(checkoutDetails("ExpirationYear"))]</InArgument>
-        <OutArgument x:TypeArguments="x:String" x:Key="out_orderId">[orderId]</OutArgument>
-        <InArgument x:TypeArguments="x:Decimal" x:Key="in_expectedTotal">[expectedOrderTotal]</InArgument>
-        <OutArgument x:TypeArguments="x:Decimal" x:Key="out_orderTotal">[orderTotal]</OutArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_confirmationScreenshotPath">[confirmationScreenshotPath]</InArgument>
+        <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">
+          <VisualBasicValue x:TypeArguments="ui:Browser" ExpressionText="in_browser" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_customerName">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Convert.ToString(checkoutDetails(in_Config(&quot;CheckoutCustomerNameKey&quot;).ToString()))" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_country">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Convert.ToString(checkoutDetails(in_Config(&quot;CheckoutCountryKey&quot;).ToString()))" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_city">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Convert.ToString(checkoutDetails(in_Config(&quot;CheckoutCityKey&quot;).ToString()))" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_cardNumber">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Convert.ToString(checkoutDetails(in_Config(&quot;CheckoutCardNumberKey&quot;).ToString()))" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_expirationMonth">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Convert.ToString(checkoutDetails(in_Config(&quot;CheckoutExpirationMonthKey&quot;).ToString()))" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_expirationYear">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Convert.ToString(checkoutDetails(in_Config(&quot;CheckoutExpirationYearKey&quot;).ToString()))" />
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_orderId">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="orderId" />
+        </OutArgument>
+        <InArgument x:TypeArguments="x:Decimal" x:Key="in_expectedTotal">
+          <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="expectedOrderTotal" />
+        </InArgument>
+        <OutArgument x:TypeArguments="x:Decimal" x:Key="out_orderTotal">
+          <VisualBasicReference x:TypeArguments="x:Decimal" ExpressionText="orderTotal" />
+        </OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_confirmationScreenshotPath">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="confirmationScreenshotPath" />
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
+          <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="in_Config" />
+        </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <Assign DisplayName="Assign – Return confirmed order ID" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_4">

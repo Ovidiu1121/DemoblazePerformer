@@ -3,11 +3,12 @@
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
     <x:Property Name="in_username" Type="InArgument(x:String)" />
     <x:Property Name="out_isExpectedUserLoggedIn" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,2879.2</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,2879.2</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>CheckUserSession_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -38,6 +39,7 @@
       <x:String>System.Reflection</x:String>
       <x:String>UiPath.UIAutomationCore.Contracts</x:String>
       <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -80,20 +82,18 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Sequence – Check user session" sap:VirtualizedContainerService.HintSize="824,2814.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Boolean" Name="sessionExists">
-        <Variable.Default>
-          <Literal x:TypeArguments="x:Boolean" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:String" Name="welcomeText">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="String.Empty" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="sessionExists" />
+      <Variable x:TypeArguments="x:String" Default="[String.Empty]" Name="welcomeText" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -123,7 +123,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:UiElementExists DisplayName="Element Exists – Check existing session" Exists="[sessionExists]" sap:VirtualizedContainerService.HintSize="665.6,107.2" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
               <ui:UiElementExists.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="58692afb-3399-490d-bc52-bf9274a05f6e" InformativeScreenshot="3c2ea541845e4e524234b72ac891066e" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="5000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="58692afb-3399-490d-bc52-bf9274a05f6e" InformativeScreenshot="3c2ea541845e4e524234b72ac891066e" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;SessionCheckTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -146,7 +146,7 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text – Read existing session user" sap:VirtualizedContainerService.HintSize="526.4,86.4" sap2010:WorkflowViewState.IdRef="GetValue_1">
                       <ui:GetValue.Target>
-                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="89b0070e-7027-48a4-97e9-992f8ee3a651" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="5000">
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="89b0070e-7027-48a4-97e9-992f8ee3a651" Selector="&lt;webctrl id='nameofuser' tag='A' aaname='Welcome *' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;SessionCheckTimeoutMS&quot;))]">
                           <ui:Target.WaitForReady>
                             <InArgument x:TypeArguments="ui:WaitForReady" />
                           </ui:Target.WaitForReady>
@@ -191,7 +191,7 @@
                                 </ui:CursorPosition>
                               </ui:Click.CursorPosition>
                               <ui:Click.Target>
-                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="70d39e78-66f6-44fd-b73c-8069b30c582b" InformativeScreenshot="1261fb3fc51ce02c067b75c4f593295d" Selector="&lt;webctrl tag='A' aaname='Log out' /&gt;" TimeoutMS="10000">
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="70d39e78-66f6-44fd-b73c-8069b30c582b" InformativeScreenshot="1261fb3fc51ce02c067b75c4f593295d" Selector="&lt;webctrl tag='A' aaname='Log out' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;AuthenticationElementTimeoutMS&quot;))]">
                                   <ui:Target.WaitForReady>
                                     <InArgument x:TypeArguments="ui:WaitForReady" />
                                   </ui:Target.WaitForReady>
@@ -200,7 +200,7 @@
                             </ui:Click>
                             <ui:WaitUiElementVanish WaitNotActive="{x:Null}" ContinueOnError="False" DisplayName="Wait Element Vanish – Confirm logout" sap:VirtualizedContainerService.HintSize="387.2,86.4" sap2010:WorkflowViewState.IdRef="WaitUiElementVanish_1" WaitNotVisible="True">
                               <ui:WaitUiElementVanish.Target>
-                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0f1ae116-3666-49ec-965f-1772773bdb45" Selector="&lt;webctrl tag='A' aaname='Log out' /&gt;" TimeoutMS="15000">
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0f1ae116-3666-49ec-965f-1772773bdb45" Selector="&lt;webctrl tag='A' aaname='Log out' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;LogoutTimeoutMS&quot;))]">
                                   <ui:Target.WaitForReady>
                                     <InArgument x:TypeArguments="ui:WaitForReady" />
                                   </ui:Target.WaitForReady>

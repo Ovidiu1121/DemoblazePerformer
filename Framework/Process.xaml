@@ -2,13 +2,11 @@
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
     <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
-    <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
-    <x:Property Name="io_dt_ExpectedCart" Type="InOutArgument(sd:DataTable)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,1382.4</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,2486.4</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="50">
@@ -96,37 +94,88 @@
       <AssemblyReference>NPOI</AssemblyReference>
       <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
       <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="473.6,1317.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="572.8,2421.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExpectedCart" />
+      <Variable x:TypeArguments="x:String" Name="category" />
+      <Variable x:TypeArguments="x:Boolean" Name="categoryExists" />
+      <Variable x:TypeArguments="x:String" Name="matchedCategoryName" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message - Start transaction processing" sap:VirtualizedContainerService.HintSize="411.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Purchase order transaction processing started. TransactionID: &quot; &amp;&#xA;in_TransactionItem(&quot;TransactionID&quot;).ToString]" />
-    <If Condition="[String.Equals(in_TransactionItem(&quot;Status&quot;).ToString.Trim(),&#xA;&quot;Successful&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If - Check dispatcher validation status" sap:VirtualizedContainerService.HintSize="411.2,748.8" sap2010:WorkflowViewState.IdRef="If_1">
+    <ui:LogMessage DisplayName="Log Message - Start transaction processing" sap:VirtualizedContainerService.HintSize="510.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Purchase order transaction processing started. TransactionID: &quot; &amp;&#xD;&#xA;in_TransactionItem(in_Config(&quot;TransactionIdColumnName&quot;).ToString()).ToString()]" />
+    <If Condition="[String.Equals(&#xD;&#xA;    in_TransactionItem(in_Config(&quot;StatusColumnName&quot;).ToString()).ToString().Trim(),&#xD;&#xA;    in_Config(&quot;SuccessfulStatus&quot;).ToString(),&#xD;&#xA;    StringComparison.OrdinalIgnoreCase&#xD;&#xA;)]" DisplayName="If - Check dispatcher validation status" sap:VirtualizedContainerService.HintSize="510.4,1852.8" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="376.8,203.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence sap:VirtualizedContainerService.HintSize="476.8,1307.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ProcessPurchaseOrderRow.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="333.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Subprocesses\ReadPurchaseOrder\ProcessPurchaseOrderRow.xaml">
+          <Assign DisplayName="Assign - Read product category" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[category]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_TransactionItem(in_Config("CategoryColumnName").ToString()).ToString().Trim()]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="CheckProductCategory.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="433.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Subprocesses\Products\CheckProductCategory.xaml">
             <ui:InvokeWorkflowFile.Arguments>
-              <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">
-                <VisualBasicValue x:TypeArguments="ui:Browser" ExpressionText="in_browser" />
-              </InArgument>
-              <InArgument x:TypeArguments="sd:DataRow" x:Key="in_orderRow">
-                <VisualBasicValue x:TypeArguments="sd:DataRow" ExpressionText="in_TransactionItem" />
-              </InArgument>
-              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_ExpectedCart">
-                <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="io_dt_ExpectedCart" />
-              </InOutArgument>
+              <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[DirectCast(in_Config("browser"), UiPath.Core.Browser)]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_category">[category]</InArgument>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_categoryExists">[categoryExists]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_categoryName">[matchedCategoryName]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
+          <If Condition="[Not categoryExists]" DisplayName="If - Check unsupported product category" sap:VirtualizedContainerService.HintSize="433.6,545.6" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="377.6,362.4" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log Message – Report unsupported product category" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;Skipping purchase order row. Unsupported category: &quot; &amp; category]" />
+                <Throw DisplayName="Throw - Unsupported product category" Exception="[New UiPath.Core.BusinessRuleException(&#xD;&#xA;    String.Format(&#xD;&#xA;        in_Config(&quot;UnsupportedCategoryMessage&quot;).ToString(),&#xD;&#xA;        category&#xD;&#xA;    )&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_2" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_5" />
+            </If.Else>
+          </If>
+          <Assign DisplayName="Assign - Retrieve expected cart from configuration" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[dt_ExpectedCart]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataTable">[DirectCast(in_Config("dt_ExpectedCart"), System.Data.DataTable)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ProcessPurchaseOrderRow.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="433.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Subprocesses\ReadPurchaseOrder\ProcessPurchaseOrderRow.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[DirectCast(in_Config("browser"), UiPath.Core.Browser)]</InArgument>
+              <InArgument x:TypeArguments="sd:DataRow" x:Key="in_orderRow">[in_TransactionItem]</InArgument>
+              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_ExpectedCart">[dt_ExpectedCart]</InOutArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_matchedCategoryName">[matchedCategoryName]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Assign - Update expected cart in configuration" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_Config("dt_ExpectedCart")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">[dt_ExpectedCart]</InArgument>
+            </Assign.Value>
+          </Assign>
         </Sequence>
       </If.Then>
       <If.Else>
@@ -136,11 +185,11 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message - Skip invalid dispatcher transaction" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Skipping purchase order row because it was not validated by Dispatcher. TransactionID: &quot; &amp;&#xA;in_TransactionItem(&quot;TransactionID&quot;).ToString &amp;&#xA;&quot;; Reason: &quot; &amp; in_TransactionItem(&quot;Status_details&quot;).ToString]" />
-          <Throw DisplayName="Throw - Report invalid dispatcher transaction" Exception="[New UiPath.Core.BusinessRuleException(&#xA;    If(String.IsNullOrWhiteSpace(in_TransactionItem(&quot;Status_details&quot;).ToString),&#xA;    &quot;Purchase order row was not validated by Dispatcher.&quot;,&#xA;    in_TransactionItem(&quot;Status_details&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <ui:LogMessage DisplayName="Log Message - Skip invalid dispatcher transaction" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Skipping purchase order row because it was not validated by Dispatcher. TransactionID: &quot; &amp;&#xD;&#xA;in_TransactionItem(in_Config(&quot;TransactionIdColumnName&quot;).ToString()).ToString() &amp;&#xD;&#xA;&quot;; Reason: &quot; &amp;&#xD;&#xA;in_TransactionItem(in_Config(&quot;StatusDetailsColumnName&quot;).ToString()).ToString()]" />
+          <Throw DisplayName="Throw - Report invalid dispatcher transaction" Exception="[New UiPath.Core.BusinessRuleException(&#xD;&#xA;    If(&#xD;&#xA;        String.IsNullOrWhiteSpace(&#xD;&#xA;            in_TransactionItem(in_Config(&quot;StatusDetailsColumnName&quot;).ToString()).ToString()&#xD;&#xA;        ),&#xD;&#xA;        in_Config(&quot;InvalidDispatcherTransactionMessage&quot;).ToString(),&#xD;&#xA;        in_TransactionItem(in_Config(&quot;StatusDetailsColumnName&quot;).ToString()).ToString()&#xD;&#xA;    )&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message - Complete transaction processing" sap:VirtualizedContainerService.HintSize="411.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Purchase order transaction processing completed successfully. TransactionID: &quot; &amp;&#xA;in_TransactionItem(&quot;TransactionID&quot;).ToString]" />
+    <ui:LogMessage DisplayName="Log Message - Complete transaction processing" sap:VirtualizedContainerService.HintSize="510.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Purchase order transaction processing completed successfully. TransactionID: &quot; &amp;&#xD;&#xA;in_TransactionItem(in_Config(&quot;TransactionIdColumnName&quot;).ToString()).ToString()]" />
   </Sequence>
 </Activity>

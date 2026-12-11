@@ -2,11 +2,12 @@
   <x:Members>
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
     <x:Property Name="in_dt_ExpectedCart" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,2594.4</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,2599.2</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>VerifyCart_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -114,7 +115,7 @@
       <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Sequence – Verify cart contents" sap:VirtualizedContainerService.HintSize="635.2,2529.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Sequence – Verify cart contents" sap:VirtualizedContainerService.HintSize="635.2,2534.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_ActualCart" />
       <Variable x:TypeArguments="x:Int32" Name="expectedItemCount" />
@@ -127,36 +128,47 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message – Start cart verification" sap:VirtualizedContainerService.HintSize="572.8,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Cart verification started.&quot;]" />
-    <Assign DisplayName="Assign – Calculate expected cart item count" sap:VirtualizedContainerService.HintSize="572.8,81.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Assign – Calculate expected cart item count" sap:VirtualizedContainerService.HintSize="572.8,83.2" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Int32">[expectedItemCount]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:Int32">[in_dt_ExpectedCart.AsEnumerable().Sum(Function(row) CInt(row("Quantity")))]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[in_dt_ExpectedCart.AsEnumerable().Sum(
+    Function(row) CInt(row(in_Config("CartQuantityColumnName").ToString()))
+)]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ReadCart.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="572.8,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Subprocesses\Cart\ReadCart.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[in_browser]</InArgument>
-        <InArgument x:TypeArguments="x:Int32" x:Key="in_expectedItemCount">[expectedItemCount]</InArgument>
-        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_ActualCart">[dt_ActualCart]</OutArgument>
+        <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">
+          <VisualBasicValue x:TypeArguments="ui:Browser" ExpressionText="in_browser" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_expectedItemCount">
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="expectedItemCount" />
+        </InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_ActualCart">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="dt_ActualCart" />
+        </OutArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
+          <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="in_Config" />
+        </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:OutputDataTable DataTable="[dt_ActualCart]" DisplayName="Output Data Table – Format actual cart" sap:VirtualizedContainerService.HintSize="572.8,80.8" sap2010:WorkflowViewState.IdRef="OutputDataTable_1" Text="[actualCartText]" />
     <ui:LogMessage DisplayName="Log Message – Report actual cart" sap:VirtualizedContainerService.HintSize="572.8,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Actual cart:&quot; &amp; Environment.NewLine &amp; actualCartText]" />
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[_out_ForEachRow_1__CurrentIndex]" DataTable="[in_dt_ExpectedCart]" DisplayName="For Each Row – Verify expected cart products" sap:VirtualizedContainerService.HintSize="572.8,1474.4" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[_out_ForEachRow_1__CurrentIndex]" DataTable="[in_dt_ExpectedCart]" DisplayName="For Each Row – Verify expected cart products" sap:VirtualizedContainerService.HintSize="572.8,1477.6" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="currentExpectedRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="539.2,1286.4" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="539.2,1289.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Sequence DisplayName="Sequence – Verify one expected product" sap:VirtualizedContainerService.HintSize="496,1196.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <Sequence DisplayName="Sequence – Verify one expected product" sap:VirtualizedContainerService.HintSize="496,1200" sap2010:WorkflowViewState.IdRef="Sequence_7">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:String" Name="expectedProductName" />
                 <Variable x:TypeArguments="x:Decimal" Name="expectedProductPrice" />
@@ -168,20 +180,24 @@
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <Assign DisplayName="Assign – Read expected product name" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign DisplayName="Assign – Read expected product name" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_2">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:String">[expectedProductName]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">[currentExpectedRow("Name").ToString().Trim()]</InArgument>
+                  <InArgument x:TypeArguments="x:String" xml:space="preserve">[currentExpectedRow(
+    in_Config("ProductNameColumnName").ToString()
+).ToString().Trim()]</InArgument>
                 </Assign.Value>
               </Assign>
-              <Assign DisplayName="Assign – Read expected product price" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+              <Assign DisplayName="Assign – Read expected product price" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_3">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:Decimal">[expectedProductPrice]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:Decimal">[Convert.ToDecimal(currentExpectedRow("Price"))]</InArgument>
+                  <InArgument x:TypeArguments="x:Decimal" xml:space="preserve">[Convert.ToDecimal(
+    currentExpectedRow(in_Config("ProductPriceColumnName").ToString())
+)]</InArgument>
                 </Assign.Value>
               </Assign>
               <Assign DisplayName="Assign – Count matching cart products" sap:VirtualizedContainerService.HintSize="433.6,83.2" sap2010:WorkflowViewState.IdRef="Assign_4">
@@ -190,8 +206,8 @@
                 </Assign.To>
                 <Assign.Value>
                   <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[dt_ActualCart.AsEnumerable().Count(
-    Function(row) row("Name").ToString().Trim() = expectedProductName AndAlso
-                  Convert.ToDecimal(row("Price")) = expectedProductPrice
+    Function(row) row(in_Config("ProductNameColumnName").ToString()).ToString().Trim() = expectedProductName AndAlso
+                  Convert.ToDecimal(row(in_Config("ProductPriceColumnName").ToString())) = expectedProductPrice
 )]</InArgument>
                 </Assign.Value>
               </Assign>
@@ -201,9 +217,9 @@
                 </Assign.To>
                 <Assign.Value>
                   <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[in_dt_ExpectedCart.AsEnumerable().
-    Where(Function(row) row("Name").ToString().Trim() = expectedProductName AndAlso
-                        Convert.ToDecimal(row("Price")) = expectedProductPrice).
-    Sum(Function(row) CInt(row("Quantity")))]</InArgument>
+    Where(Function(row) row(in_Config("ProductNameColumnName").ToString()).ToString().Trim() = expectedProductName AndAlso
+                        Convert.ToDecimal(row(in_Config("ProductPriceColumnName").ToString())) = expectedProductPrice).
+    Sum(Function(row) CInt(row(in_Config("CartQuantityColumnName").ToString())))]</InArgument>
                 </Assign.Value>
               </Assign>
               <If Condition="[actualQuantity&lt;&gt;expectedQuantity]" DisplayName="If – Check cart product quantity" sap:VirtualizedContainerService.HintSize="433.6,595.2" sap2010:WorkflowViewState.IdRef="If_1">
@@ -214,7 +230,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Throw DisplayName="Throw – Report cart product mismatch" Exception="[New System.Exception(&#xA;    &quot;Cart verification failed. Product: &quot; &amp; expectedProductName &amp;&#xA;    &quot;; unit price: &quot; &amp; expectedProductPrice.ToString() &amp;&#xA;    &quot;; expected quantity: &quot; &amp; expectedQuantity.ToString() &amp;&#xA;    &quot;; actual quantity: &quot; &amp; actualQuantity.ToString()&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                    <Throw DisplayName="Throw – Report cart product mismatch" Exception="[New System.Exception(&#xD;&#xA;    String.Format(&#xD;&#xA;        in_Config(&quot;CartProductMismatchMessage&quot;).ToString(),&#xD;&#xA;        expectedProductName,&#xD;&#xA;        expectedProductPrice.ToString(),&#xD;&#xA;        expectedQuantity.ToString(),&#xD;&#xA;        actualQuantity.ToString()&#xD;&#xA;    )&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_1" />
                   </Sequence>
                 </If.Then>
                 <If.Else>

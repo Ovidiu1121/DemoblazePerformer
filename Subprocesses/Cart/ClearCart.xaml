@@ -1,11 +1,12 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="ClearCart" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,3611.2</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,3611.2</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ClearCart_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -122,7 +123,7 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message – Start cart cleanup" sap:VirtualizedContainerService.HintSize="683.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_19" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Cart cleanup started.&quot;]" />
-    <ui:BrowserScope Browser="[in_browser]" BrowserType="Chrome" ContinueOnError="{x:Null}" DisplayName="Attach Browser – Attach to Demoblaze" sap:VirtualizedContainerService.HintSize="683.2,3252" sap2010:WorkflowViewState.IdRef="BrowserScope_1" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}">
+    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" Browser="[in_browser]" BrowserType="Chrome" DisplayName="Attach Browser – Attach to Demoblaze" sap:VirtualizedContainerService.HintSize="683.2,3252" sap2010:WorkflowViewState.IdRef="BrowserScope_1">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -134,7 +135,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:Click AlterIfDisabled="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" DisplayName="Click – Open shopping cart" sap:VirtualizedContainerService.HintSize="587.2,107.2" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False" UnblockInput="{x:Null}">
+            <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click – Open shopping cart" sap:VirtualizedContainerService.HintSize="587.2,107.2" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
               <ui:Click.CursorPosition>
                 <ui:CursorPosition Position="Center">
                   <ui:CursorPosition.OffsetX>
@@ -146,12 +147,12 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9f2dca4a-e4c8-4c92-b4b3-6d27c883caa7" InformativeScreenshot="e7a9b25b9df348542b249123be3f5620" Selector="&lt;webctrl aaname='Cart' tag='A' /&gt;" TimeoutMS="10000" WaitForReady="NONE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9f2dca4a-e4c8-4c92-b4b3-6d27c883caa7" InformativeScreenshot="e7a9b25b9df348542b249123be3f5620" Selector="&lt;webctrl aaname='Cart' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartElementTimeoutMS&quot;))]" WaitForReady="NONE" />
               </ui:Click.Target>
             </ui:Click>
-            <ui:UiElementExists ContinueOnError="{x:Null}" DisplayName="Element Exists – Confirm cart page" Exists="[cartPageExists]" sap:VirtualizedContainerService.HintSize="587.2,107.2" sap2010:WorkflowViewState.IdRef="UiElementExists_1" Result="{x:Null}">
+            <ui:UiElementExists DisplayName="Element Exists – Confirm cart page" Exists="[cartPageExists]" sap:VirtualizedContainerService.HintSize="587.2,107.2" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
               <ui:UiElementExists.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8336a2e1-04b2-40ad-91ed-fd256763d5f5" InformativeScreenshot="6d25650d8d012d827e31dc468e1490f3" Selector="&lt;webctrl tag='H2' aaname='Products' /&gt;" TimeoutMS="15000">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8336a2e1-04b2-40ad-91ed-fd256763d5f5" InformativeScreenshot="6d25650d8d012d827e31dc468e1490f3" Selector="&lt;webctrl tag='H2' aaname='Products' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartPageTimeoutMS&quot;))]">
                   <ui:Target.WaitForReady>
                     <InArgument x:TypeArguments="ui:WaitForReady" />
                   </ui:Target.WaitForReady>
@@ -167,9 +168,9 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <ui:LogMessage DisplayName="Log Message – Confirm cart page loaded" sap:VirtualizedContainerService.HintSize="510.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Shopping cart page opened.&quot;]" />
-                  <ui:UiElementExists ContinueOnError="{x:Null}" DisplayName="Element Exists – Detect cart items" Exists="[cartHasItems]" sap:VirtualizedContainerService.HintSize="510.4,107.2" sap2010:WorkflowViewState.IdRef="UiElementExists_2" Result="{x:Null}">
+                  <ui:UiElementExists DisplayName="Element Exists – Detect cart items" Exists="[cartHasItems]" sap:VirtualizedContainerService.HintSize="510.4,107.2" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
                     <ui:UiElementExists.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d6c53711-5789-425b-afb5-4397cf84299f" InformativeScreenshot="b3c67ca6a9f8802bfeea444381eb25a4" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='A' /&gt;" TimeoutMS="10000">
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d6c53711-5789-425b-afb5-4397cf84299f" InformativeScreenshot="b3c67ca6a9f8802bfeea444381eb25a4" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartElementTimeoutMS&quot;))]">
                         <ui:Target.WaitForReady>
                           <InArgument x:TypeArguments="ui:WaitForReady" />
                         </ui:Target.WaitForReady>
@@ -198,7 +199,7 @@
                       </Sequence>
                     </If.Else>
                   </If>
-                  <ui:InterruptibleWhile sap2010:Annotation.AnnotationText="Calls RemoveCartItem to delete an item and verify the result. Repeats while the returned remaining item count is greater than zero." Condition="[cartHasItems]" CurrentIndex="{x:Null}" DisplayName="While – Remove cart items" sap:VirtualizedContainerService.HintSize="510.4,505.6" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_3" MaxIterations="{x:Null}">
+                  <ui:InterruptibleWhile CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Calls RemoveCartItem to delete an item and verify the result. Repeats while the returned remaining item count is greater than zero." Condition="[cartHasItems]" DisplayName="While – Remove cart items" sap:VirtualizedContainerService.HintSize="510.4,505.6" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_3">
                     <ui:InterruptibleWhile.Body>
                       <Sequence DisplayName="Sequence – Remove item and update cart status" sap:VirtualizedContainerService.HintSize="476.8,324.8" sap2010:WorkflowViewState.IdRef="Sequence_19">
                         <sap:WorkflowViewStateService.ViewState>
@@ -206,10 +207,17 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="RemoveCartItem.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="433.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" Level="{x:Null}" LogEntry="{x:Null}" LogExit="{x:Null}" Timeout="{x:Null}" UnSafe="False" WorkflowFileName="Subprocesses\Cart\RemoveCartItem.xaml">
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="RemoveCartItem.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="433.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Subprocesses\Cart\RemoveCartItem.xaml">
                           <ui:InvokeWorkflowFile.Arguments>
-                            <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[in_browser]</InArgument>
-                            <OutArgument x:TypeArguments="x:Int32" x:Key="out_remainingCount">[cartCountAfter]</OutArgument>
+                            <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">
+                              <VisualBasicValue x:TypeArguments="ui:Browser" ExpressionText="in_browser" />
+                            </InArgument>
+                            <OutArgument x:TypeArguments="x:Int32" x:Key="out_remainingCount">
+                              <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="cartCountAfter" />
+                            </OutArgument>
+                            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
+                              <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="in_Config" />
+                            </InArgument>
                           </ui:InvokeWorkflowFile.Arguments>
                         </ui:InvokeWorkflowFile>
                         <Assign DisplayName="Assign – Update cart items status" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_13">
@@ -228,9 +236,9 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:InterruptibleWhile>
-                  <ui:UiElementExists ContinueOnError="{x:Null}" DisplayName="Element Exists – Check for remaining cart items" Exists="[cartHasItems]" sap:VirtualizedContainerService.HintSize="510.4,86.4" sap2010:WorkflowViewState.IdRef="UiElementExists_3" Result="{x:Null}">
+                  <ui:UiElementExists DisplayName="Element Exists – Check for remaining cart items" Exists="[cartHasItems]" sap:VirtualizedContainerService.HintSize="510.4,86.4" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
                     <ui:UiElementExists.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9fc4c1e6-39f6-461c-9d78-d848765ec8f2" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='A' aaname='Delete' /&gt;" TimeoutMS="5000">
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9fc4c1e6-39f6-461c-9d78-d848765ec8f2" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='A' aaname='Delete' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartDeleteLinkTimeoutMS&quot;))]">
                         <ui:Target.WaitForReady>
                           <InArgument x:TypeArguments="ui:WaitForReady" />
                         </ui:Target.WaitForReady>
@@ -245,7 +253,7 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Throw DisplayName="Throw – Report incomplete cart cleanup" Exception="[New System.Exception(&quot;Cart cleanup failed. Products are still present in the shopping cart.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_10" />
+                        <Throw DisplayName="Throw – Report incomplete cart cleanup" Exception="[New System.Exception(&#xD;&#xA;    in_Config(&quot;IncompleteCartCleanupMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_10" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
@@ -268,7 +276,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw – Report unavailable cart page" Exception="[New System.Exception(&quot;The shopping cart page could not be opened.&quot;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_9" />
+                  <Throw DisplayName="Throw – Report unavailable cart page" Exception="[New System.Exception(&#xD;&#xA;    in_Config(&quot;UnavailableCartPageMessage&quot;).ToString()&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="334.4,90.4" sap2010:WorkflowViewState.IdRef="Throw_9" />
                 </Sequence>
               </If.Else>
             </If>

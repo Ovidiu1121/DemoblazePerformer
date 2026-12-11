@@ -2,11 +2,12 @@
   <x:Members>
     <x:Property Name="in_browser" Type="InArgument(ui:Browser)" />
     <x:Property Name="out_remainingCount" Type="OutArgument(x:Int32)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,3202.4</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,3202.4</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>RemoveCartItem_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -37,6 +38,7 @@
       <x:String>System.Reflection</x:String>
       <x:String>UiPath.UIAutomationCore.Contracts</x:String>
       <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -80,6 +82,11 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Sequence – Remove and verify cart item" sap:VirtualizedContainerService.HintSize="758.4,3137.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -125,7 +132,7 @@
                 <InArgument x:TypeArguments="x:Int32">0</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:RetryScope ContinueOnError="False" DisplayName="Retry Scope – Wait for cart list to stabilize" sap:VirtualizedContainerService.HintSize="600,856" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="15" RetryInterval="00:00:01">
+            <ui:RetryScope ContinueOnError="False" DisplayName="Retry Scope – Wait for cart list to stabilize" sap:VirtualizedContainerService.HintSize="600,856" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="[Convert.ToInt32(in_Config(&quot;CartRemovalRetryCount&quot;))]" RetryInterval="[TimeSpan.FromSeconds(&#xD;&#xA;    Convert.ToDouble(in_Config(&quot;CartRemovalRetryIntervalSeconds&quot;))&#xD;&#xA;)]">
               <ui:RetryScope.ActivityBody>
                 <ActivityAction>
                   <Sequence DisplayName="Sequence – Read and compare cart counts" sap:VirtualizedContainerService.HintSize="496,564.8" sap2010:WorkflowViewState.IdRef="Sequence_5">
@@ -177,7 +184,7 @@
               </ui:RetryScope.ActivityBody>
               <ui:RetryScope.Condition>
                 <ActivityFunc x:TypeArguments="x:Boolean">
-                  <ui:CheckTrue DisplayName="Check True – Confirm stable cart count" ErrorMessage="The cart item count did not stabilize before deletion." Expression="[stableCartReadings&gt;=2]" sap:VirtualizedContainerService.HintSize="333.6,131.2" sap2010:WorkflowViewState.IdRef="CheckTrue_2" />
+                  <ui:CheckTrue DisplayName="Check True – Confirm stable cart count" ErrorMessage="[in_Config(&quot;CartCountNotStableMessage&quot;).ToString()]" Expression="[stableCartReadings &gt;= Convert.ToInt32(&#xD;&#xA;    in_Config(&quot;CartRemovalStableReadings&quot;)&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="333.6,131.2" sap2010:WorkflowViewState.IdRef="CheckTrue_2" />
                 </ActivityFunc>
               </ui:RetryScope.Condition>
             </ui:RetryScope>
@@ -193,7 +200,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="32fee25a-f4a3-4f34-a1e3-f1cc69f9c4f3" InformativeScreenshot="b3c67ca6a9f8802bfeea444381eb25a4" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='A' aaname='Delete' tableRow='2' /&gt;" TimeoutMS="10000" WaitForReady="NONE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="32fee25a-f4a3-4f34-a1e3-f1cc69f9c4f3" InformativeScreenshot="b3c67ca6a9f8802bfeea444381eb25a4" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='A' aaname='Delete' tableRow='2' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartElementTimeoutMS&quot;))]" WaitForReady="NONE" />
               </ui:Click.Target>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -202,7 +209,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:Click>
-            <ui:RetryScope ContinueOnError="False" DisplayName="Retry Scope – Wait for cart count to decrease" sap:VirtualizedContainerService.HintSize="600,1032" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="15" RetryInterval="00:00:01">
+            <ui:RetryScope ContinueOnError="False" DisplayName="Retry Scope – Wait for cart count to decrease" sap:VirtualizedContainerService.HintSize="600,1032" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="[Convert.ToInt32(in_Config(&quot;CartRemovalRetryCount&quot;))]" RetryInterval="[TimeSpan.FromSeconds(&#xD;&#xA;    Convert.ToDouble(in_Config(&quot;CartRemovalRetryIntervalSeconds&quot;))&#xD;&#xA;)]">
               <ui:RetryScope.ActivityBody>
                 <ActivityAction>
                   <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="558.4,740.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
@@ -239,7 +246,7 @@
                       </Assign>
                       <ui:UiElementExists DisplayName="Element Exists – Check remaining delete links" Exists="[deleteLinkExists]" sap:VirtualizedContainerService.HintSize="433.6,86.4" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
                         <ui:UiElementExists.Target>
-                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e23f2b68-4b8a-4253-8142-90efa99eb4e9" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='A' aaname='Delete' /&gt;" TimeoutMS="5000">
+                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e23f2b68-4b8a-4253-8142-90efa99eb4e9" Selector="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='A' aaname='Delete' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;CartDeleteLinkTimeoutMS&quot;))]">
                             <ui:Target.WaitForReady>
                               <InArgument x:TypeArguments="ui:WaitForReady" />
                             </ui:Target.WaitForReady>
@@ -253,7 +260,7 @@
               </ui:RetryScope.ActivityBody>
               <ui:RetryScope.Condition>
                 <ActivityFunc x:TypeArguments="x:Boolean">
-                  <ui:CheckTrue DisplayName="Check True – Confirm cart count decreased" ErrorMessage="The cart item count did not decrease after deletion." Expression="[cartCountAfter &lt; cartCountBefore AndAlso&#xD;&#xA;(cartCountAfter &gt; 0 OrElse Not deleteLinkExists)]" sap:VirtualizedContainerService.HintSize="333.6,131.2" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
+                  <ui:CheckTrue DisplayName="Check True – Confirm cart count decreased" ErrorMessage="[in_Config(&quot;CartCountNotDecreasedMessage&quot;).ToString()]" Expression="[cartCountAfter &lt; cartCountBefore AndAlso&#xA;(cartCountAfter &gt; 0 OrElse Not deleteLinkExists)]" sap:VirtualizedContainerService.HintSize="333.6,131.2" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
                 </ActivityFunc>
               </ui:RetryScope.Condition>
             </ui:RetryScope>

@@ -11,11 +11,12 @@
     <x:Property Name="in_expectedTotal" Type="InArgument(x:Decimal)" />
     <x:Property Name="out_orderTotal" Type="OutArgument(x:Decimal)" />
     <x:Property Name="in_confirmationScreenshotPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1140,2500</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1130.4,2500</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>PlaceOrder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -115,6 +116,7 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_cardNumber">[in_cardNumber]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_expirationMonth">[in_expirationMonth]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_expirationYear">[in_expirationYear]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" Browser="[in_browser]" DisplayName="Attach Browser – Use store browser" sap:VirtualizedContainerService.HintSize="483.2,1651.2" sap2010:WorkflowViewState.IdRef="BrowserScope_1">
@@ -251,11 +253,24 @@
     </ui:BrowserScope>
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ProcessOrderConfirmation.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="483.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Subprocesses\Order\ProcessOrderConfirmation.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">[in_browser]</InArgument>
-        <InArgument x:TypeArguments="x:Decimal" x:Key="in_expectedTotal">[in_expectedTotal]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_confirmationScreenshotPath">[in_confirmationScreenshotPath]</InArgument>
-        <OutArgument x:TypeArguments="x:String" x:Key="out_orderId">[out_orderId]</OutArgument>
-        <OutArgument x:TypeArguments="x:Decimal" x:Key="out_orderTotal">[out_orderTotal]</OutArgument>
+        <InArgument x:TypeArguments="ui:Browser" x:Key="in_browser">
+          <VisualBasicValue x:TypeArguments="ui:Browser" ExpressionText="in_browser" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Decimal" x:Key="in_expectedTotal">
+          <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="in_expectedTotal" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_confirmationScreenshotPath">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_confirmationScreenshotPath" />
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_orderId">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_orderId" />
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:Decimal" x:Key="out_orderTotal">
+          <VisualBasicReference x:TypeArguments="x:Decimal" ExpressionText="out_orderTotal" />
+        </OutArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
+          <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="in_Config" />
+        </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:LogMessage DisplayName="Log Message – Complete order placement" sap:VirtualizedContainerService.HintSize="483.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Order placement completed successfully.&quot;]" />

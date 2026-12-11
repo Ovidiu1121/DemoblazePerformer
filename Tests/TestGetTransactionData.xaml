@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="TestReadConsolidatedOrders" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1140,2584.8" sap2010:WorkflowViewState.IdRef="TestReadConsolidatedOrders_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="TestReadConsolidatedOrders" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1130.4,2584.8" sap2010:WorkflowViewState.IdRef="TestReadConsolidatedOrders_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -110,8 +110,15 @@
     </ui:InvokeWorkflowFile>
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File – Read consolidated orders" sap:VirtualizedContainerService.HintSize="564.8,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Subprocesses\Excel\ReadConsolidatedOrders.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="x:String" x:Key="in_filePath">[Config("ConsolidatedOrdersPath").ToString]</InArgument>
-        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_TransactionData">[dt_TransactionData]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_filePath">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Config(&quot;ConsolidatedOrdersPath&quot;).ToString" />
+        </InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_TransactionData">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="dt_TransactionData" />
+        </OutArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
+          <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="Config" />
+        </InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:LogMessage DisplayName="Log Message - Report total transactions" sap:VirtualizedContainerService.HintSize="564.8,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Total transactions: &quot; &amp; dt_TransactionData.Rows.Count.ToString]" />
@@ -144,33 +151,17 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="GetTransactionData.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="411.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Framework\GetTransactionData.xaml">
                       <ui:InvokeWorkflowFile.Arguments>
-                        <InArgument x:TypeArguments="x:Int32" x:Key="in_TransactionNumber">
-                          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="testTransactionNumber" />
-                        </InArgument>
-                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
-                          <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="Config" />
-                        </InArgument>
-                        <OutArgument x:TypeArguments="sd:DataRow" x:Key="out_TransactionItem">
-                          <VisualBasicReference x:TypeArguments="sd:DataRow" ExpressionText="transactionItem" />
-                        </OutArgument>
-                        <OutArgument x:TypeArguments="x:String" x:Key="out_TransactionField1">
-                          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="transactionField1" />
-                        </OutArgument>
-                        <OutArgument x:TypeArguments="x:String" x:Key="out_TransactionField2">
-                          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="transactionField2" />
-                        </OutArgument>
-                        <OutArgument x:TypeArguments="x:String" x:Key="out_TransactionID">
-                          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="transactionID" />
-                        </OutArgument>
-                        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_TransactionData">
-                          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="dt_TransactionData" />
-                        </InOutArgument>
-                        <InArgument x:TypeArguments="x:Int32" x:Key="in_MaxTransactions">
-                          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="testLimit" />
-                        </InArgument>
+                        <InArgument x:TypeArguments="x:Int32" x:Key="in_TransactionNumber">[testTransactionNumber]</InArgument>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[Config]</InArgument>
+                        <OutArgument x:TypeArguments="sd:DataRow" x:Key="out_TransactionItem">[transactionItem]</OutArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="out_TransactionField1">[transactionField1]</OutArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="out_TransactionField2">[transactionField2]</OutArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="out_TransactionID">[transactionID]</OutArgument>
+                        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_TransactionData">[dt_TransactionData]</InOutArgument>
+                        <InArgument x:TypeArguments="x:Int32" x:Key="in_MaxTransactions">[testLimit]</InArgument>
                       </ui:InvokeWorkflowFile.Arguments>
                     </ui:InvokeWorkflowFile>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="411.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Transaction number: &quot; &amp; testTransactionNumber.ToString &amp;&#xD;&#xA;If(transactionItem Is Nothing,&#xD;&#xA;&quot;; No transaction available.&quot;,&#xD;&#xA;&quot;; TransactionID: &quot; &amp; transactionID &amp;&#xD;&#xA;&quot;; Category: &quot; &amp; transactionField1 &amp;&#xD;&#xA;&quot;; Brand: &quot; &amp; transactionField2)]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="411.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Transaction number: &quot; &amp; testTransactionNumber.ToString &amp;&#xA;If(transactionItem Is Nothing,&#xA;&quot;; No transaction available.&quot;,&#xA;&quot;; TransactionID: &quot; &amp; transactionID &amp;&#xA;&quot;; Category: &quot; &amp; transactionField1 &amp;&#xA;&quot;; Brand: &quot; &amp; transactionField2)]" />
                     <If Condition="[transactionItem Is Nothing]" DisplayName="If" sap:VirtualizedContainerService.HintSize="411.2,297.6" sap2010:WorkflowViewState.IdRef="If_1">
                       <If.Then>
                         <Sequence sap:VirtualizedContainerService.HintSize="377.6,114.4" sap2010:WorkflowViewState.IdRef="Sequence_4">
